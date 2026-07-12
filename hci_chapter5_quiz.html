@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HCI Chapter 5 Interactive Quiz</title>
+<style>
+:root {
+  --primary:#4338ca; --primary2:#7c3aed; --accent:#06b6d4;
+  --bg:#f5f7ff; --card:#ffffff; --text:#182033; --muted:#667085;
+  --success:#138a56; --danger:#d92d20; --border:#e5e7eb;
+  --shadow:0 18px 55px rgba(67,56,202,.12);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:
+radial-gradient(circle at 10% 0%,rgba(124,58,237,.10),transparent 28%),
+radial-gradient(circle at 90% 6%,rgba(6,182,212,.10),transparent 30%),var(--bg);color:var(--text)}
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(16px);border-bottom:1px solid rgba(229,231,235,.85)}
+.nav{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:14px 22px;gap:20px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:900;color:var(--primary);white-space:nowrap}
+.brand-badge{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--primary),var(--primary2));color:#fff;display:grid;place-items:center;box-shadow:0 10px 25px rgba(67,56,202,.28)}
+.links{display:flex;gap:6px;align-items:center;direction:ltr;flex-wrap:wrap}
+.links a{text-decoration:none;color:#475467;padding:9px 12px;border-radius:10px;font-size:14px;font-weight:700}
+.links a:hover,.links a.active{background:#eef2ff;color:var(--primary)}
+.hero{max-width:1200px;margin:34px auto 20px;padding:0 22px}
+.hero-card{background:linear-gradient(135deg,#312e81 0%,#5b21b6 55%,#0e7490 120%);border-radius:28px;color:white;padding:34px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero-card:before,.hero-card:after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.08)}
+.hero-card:before{width:260px;height:260px;left:-70px;top:-110px}
+.hero-card:after{width:180px;height:180px;right:-35px;bottom:-90px}
+.eyebrow{display:inline-flex;background:rgba(255,255,255,.14);padding:8px 13px;border-radius:999px;font-weight:800;font-size:13px}
+h1{font-size:clamp(28px,5vw,48px);margin:15px 0 10px;line-height:1.25}
+.hero p{max-width:760px;line-height:1.9;margin:0;color:#e8e7ff}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:25px;max-width:650px}
+.stat{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:14px;text-align:center}
+.stat strong{font-size:24px;display:block}
+.shell{max-width:1200px;margin:0 auto;padding:0 22px 50px;display:grid;grid-template-columns:270px 1fr;gap:24px;align-items:start}
+.sidebar{position:sticky;top:92px;background:var(--card);border:1px solid var(--border);border-radius:22px;padding:18px;box-shadow:0 12px 35px rgba(16,24,40,.06)}
+.progress-title{display:flex;justify-content:space-between;font-weight:800;margin-bottom:10px}
+.progress{height:11px;background:#eef2f6;border-radius:999px;overflow:hidden}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--primary2),var(--accent));transition:.3s}
+.side-btn{width:100%;border:0;border-radius:13px;padding:12px 14px;margin-top:10px;font-weight:800;cursor:pointer}
+.primary{color:white;background:linear-gradient(135deg,var(--primary),var(--primary2))}
+.secondary{background:#f2f4f7;color:#344054}
+.side-note{font-size:13px;line-height:1.7;color:var(--muted);margin-top:14px}
+.quiz-head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:10px 0 16px}
+.quiz-head h2{margin:0;font-size:24px}
+.filter{display:flex;gap:8px;flex-wrap:wrap}
+.filter button{border:1px solid var(--border);background:#fff;padding:9px 13px;border-radius:999px;cursor:pointer;font-weight:800;color:#475467}
+.filter button.active{background:#eef2ff;color:var(--primary);border-color:#c7d2fe}
+.question{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:22px;margin-bottom:16px;box-shadow:0 8px 26px rgba(16,24,40,.045);transition:.2s}
+.question:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(16,24,40,.075)}
+.qtop{display:flex;gap:12px;align-items:flex-start}
+.num{min-width:38px;height:38px;border-radius:12px;background:#eef2ff;color:var(--primary);display:grid;place-items:center;font-weight:900}
+.qtext{font-weight:800;line-height:1.8;font-size:17px}
+.type{margin-right:auto;white-space:nowrap;font-size:12px;font-weight:900;padding:6px 9px;border-radius:999px;background:#ecfeff;color:#0e7490}
+.options{display:grid;gap:10px;margin-top:17px}
+.option{display:flex;gap:11px;align-items:flex-start;border:1px solid var(--border);border-radius:14px;padding:13px 14px;cursor:pointer;transition:.2s;background:#fff}
+.option:hover{border-color:#a5b4fc;background:#fafaff}
+.option input{margin-top:4px;accent-color:var(--primary);transform:scale(1.15)}
+.option.correct{border-color:#86efac;background:#f0fdf4;color:#166534}
+.option.wrong{border-color:#fda29b;background:#fff1f0;color:#b42318}
+.explanation{display:none;margin-top:13px;border-radius:12px;padding:11px 13px;font-size:14px;font-weight:700}
+.explanation.show{display:block}
+.explanation.good{background:#ecfdf3;color:#067647}
+.explanation.bad{background:#fef3f2;color:#b42318}
+.result{display:none;background:#fff;border:1px solid var(--border);border-radius:24px;padding:26px;margin-bottom:20px;box-shadow:var(--shadow)}
+.result.show{display:block}
+.score-circle{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;margin:0 auto 14px;background:conic-gradient(var(--primary) var(--pct),#eaecf0 0);position:relative}
+.score-circle:after{content:"";position:absolute;width:118px;height:118px;background:#fff;border-radius:50%}
+.score-circle strong{position:relative;z-index:2;font-size:28px;color:var(--primary)}
+.result h3,.result p{text-align:center}
+footer{background:#111827;color:#d1d5db;text-align:center;padding:28px 15px;margin-top:25px}
+footer strong{color:white}
+.to-top{position:fixed;left:22px;bottom:22px;width:46px;height:46px;border:0;border-radius:15px;background:var(--primary);color:#fff;font-size:20px;cursor:pointer;box-shadow:0 12px 30px rgba(67,56,202,.3)}
+@media(max-width:900px){.shell{grid-template-columns:1fr}.sidebar{position:static}.links{display:none}}
+@media(max-width:600px){.hero-card{padding:25px 20px;border-radius:22px}.stats{grid-template-columns:1fr}.question{padding:17px}.qtop{flex-wrap:wrap}.type{margin-right:50px}}
+</style>
+</head>
+<body>
+<header>
+  <nav class="nav">
+    <div class="brand"><span class="brand-badge">HCI</span><span>Interactive Learning</span></div>
+    <div class="links">
+      <a href="index.html">Home</a>
+      <a href="hci_chapter1_quiz.html">Chapter 1</a>
+      <a href="hci_chapter2_quiz.html">Chapter 2</a>
+      <a href="hci_chapter3_quiz.html">Chapter 3</a>
+      <a href="hci_chapter4_quiz.html">Chapter 4</a>
+      <a class="active" href="hci_chapter5_quiz.html">Chapter 5</a>
+      <a href="hci_chapter6_quiz.html">Chapter 6</a>
+    </div>
+  </nav>
+</header>
+
+<section class="hero">
+ <div class="hero-card">
+   <span class="eyebrow">Human Computer Interaction • Chapter 5</span>
+   <h1>اختبار قوانين تجربة المستخدم UX Laws</h1>
+   <p>اختبار شامل ودقيق يغطي Jakob وAesthetic Usability وDoherty وFitts وHick وMiller وقوانين Gestalt المرتبطة بتجربة المستخدم.</p>
+   <div class="stats">
+     <div class="stat"><strong>90</strong><span>سؤالاً</span></div>
+     <div class="stat"><strong>60</strong><span>اختيار من متعدد</span></div>
+     <div class="stat"><strong>30</strong><span>صح أو خطأ</span></div>
+   </div>
+ </div>
+</section>
+
+<main class="shell">
+ <aside class="sidebar">
+   <div class="progress-title"><span>نسبة الإنجاز</span><span id="progressText">0%</span></div>
+   <div class="progress"><span id="progressBar"></span></div>
+   <button class="side-btn primary" onclick="submitQuiz()">تسليم الاختبار</button>
+   <button class="side-btn secondary" onclick="resetQuiz()">إعادة الاختبار</button>
+   <div class="side-note">اختر إجابة واحدة لكل سؤال. بعد التسليم ستظهر الإجابات الصحيحة والخاطئة والنتيجة النهائية.</div>
+ </aside>
+
+ <section>
+   <div id="result" class="result">
+     <div class="score-circle" id="scoreCircle"><strong id="scoreValue">0%</strong></div>
+     <h3 id="resultTitle"></h3>
+     <p id="resultDetails"></p>
+   </div>
+
+   <div class="quiz-head">
+     <h2>أسئلة الاختبار</h2>
+     <div class="filter">
+       <button class="active" data-filter="all">الكل</button>
+       <button data-filter="mcq">اختيار من متعدد</button>
+       <button data-filter="tf">صح أو خطأ</button>
+     </div>
+   </div>
+   <div id="quiz"></div>
+ </section>
+</main>
+
+<footer>تم التطوير من قبل <strong>Tech Blogger Team</strong></footer>
+<button class="to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="العودة للأعلى">↑</button>
+
+<script>
+const mcq = [{"q": "ينص قانون Jakob على أن المستخدمين يفضّلون عادةً أن يعمل الموقع الجديد:", "o": ["بطريقة مختلفة كليًا عن جميع المواقع", "من دون أي أنماط معروفة", "بأكبر عدد ممكن من التفاعلات الجديدة", "بطريقة مألوفة تشبه المواقع التي يعرفونها"], "a": 3}, {"q": "الفكرة الأساسية في قانون Jakob هي أن المستخدم:", "o": ["ينسى خبراته السابقة تمامًا", "لا يتأثر بأي نمط سابق", "ينقل توقعاته من المنتجات والمواقع السابقة إلى المنتج الجديد", "يفضل التعقيد غير المألوف"], "a": 2}, {"q": "عند تصميم قائمة تنقل وفق قانون Jakob، الأفضل هو:", "o": ["إخفاء الروابط الرئيسية", "اختراع رمز غامض لكل قسم", "استخدام نمط مألوف يسهل توقعه", "تغيير موضع القائمة في كل صفحة"], "a": 2}, {"q": "أي ممارسة تخالف قانون Jakob؟", "o": ["تغيير معنى رمز معروف دون سبب واضح", "استخدام رمز السلة للشراء", "وضع البحث في مكان مألوف", "الحفاظ على أنماط التنقل المعتادة"], "a": 0}, {"q": "لماذا يوصي قانون Jakob بعدم إجبار المستخدم على تعلم نموذج جديد دون حاجة؟", "o": ["لأن النماذج المألوفة تقلل الجهد الذهني وتسرّع الاستخدام", "لأن المستخدم لا يستطيع التعلم مطلقًا", "لأن الابتكار ممنوع", "لأن المواقع يجب أن تكون متطابقة تمامًا"], "a": 0}, {"q": "تأثير الاستخدام الجمالي Aesthetic Usability Effect يعني أن المستخدمين:", "o": ["يميلون إلى اعتبار التصاميم الجميلة أسهل استخدامًا", "يرفضون كل تصميم جميل", "يفضلون التصميم القبيح إذا كان سريعًا", "يقيمون الأداء فقط دون الشكل"], "a": 0}, {"q": "وفق التأثير الجمالي، التصميم الجميل قد يجعل المستخدم:", "o": ["يرفض المنتج مباشرة", "أقل ثقة دائمًا", "غير قادر على ملاحظة أي عنصر", "أكثر تسامحًا مع بعض مشكلات الاستخدام البسيطة"], "a": 3}, {"q": "ما الخطر في الاعتماد على الجمال وحده؟", "o": ["يضمن قابلية الاستخدام كاملة", "يلغي الحاجة إلى الاختبار", "يجعل الأداء أسرع تلقائيًا", "قد يخفي بعض مشكلات الاستخدام لكنه لا يعالجها فعليًا"], "a": 3}, {"q": "التطبيق الصحيح لتأثير الاستخدام الجمالي هو:", "o": ["تفضيل الزخرفة على إتمام المهمة", "إهمال احتياجات المستخدم", "دمج الجاذبية البصرية مع الوظيفة والوضوح", "استخدام مؤثرات كثيرة ولو أعاقت القراءة"], "a": 2}, {"q": "التصميم الجذاب يدعم تجربة المستخدم عندما:", "o": ["يستبدل الوظائف بالمظهر", "يزيد الخطوات غير الضرورية", "يتكامل مع احتياجات المستخدم ولا يعطل الوظائف", "يخفي الأزرار الأساسية"], "a": 2}, {"q": "ينص Doherty Threshold على أن التفاعل يكون أكثر إنتاجية عندما يستجيب النظام خلال:", "o": ["أكثر من 4 ثوانٍ", "دقيقة كاملة", "أقل من 400 ملي ثانية تقريبًا", "عشر ثوانٍ على الأقل"], "a": 2}, {"q": "إذا تجاوز النظام عتبة Doherty، فقد يشعر المستخدم بـ:", "o": ["وضوح أكبر تلقائيًا", "الانتظار وانقطاع تدفق التفاعل", "انخفاض الحمل المعرفي دائمًا", "السرعة الفورية"], "a": 1}, {"q": "عندما لا يمكن تقليل زمن الاستجابة فعليًا، ما الإجراء الأنسب؟", "o": ["إضافة خطوات أخرى", "عرض مؤشر تقدم أو تغذية راجعة توضح أن النظام يعمل", "ترك الشاشة ثابتة دون أي إشارة", "إخفاء العملية"], "a": 1}, {"q": "أي مثال يطبّق Doherty Threshold بصورة جيدة؟", "o": ["إغلاق الصفحة أثناء المعالجة", "تعطيل الزر بلا تفسير", "عدم تغيير شيء لعدة ثوانٍ", "إظهار رسالة أو حركة تحميل مباشرة بعد الضغط"], "a": 3}, {"q": "الهدف من التغذية الراجعة الفورية في Doherty Threshold هو:", "o": ["منع المستخدم من فهم ما يحدث", "تقليل شعور المستخدم بالانتظار", "زيادة زمن المعالجة", "إخفاء حالة النظام"], "a": 1}, {"q": "ينص قانون Fitts على أن زمن الوصول إلى هدف يعتمد أساسًا على:", "o": ["عدد كلمات الصفحة", "حجم الهدف والمسافة إليه", "نوع الخط", "لون الهدف فقط"], "a": 1}, {"q": "وفق قانون Fitts، يصبح الهدف أسهل في النقر عندما يكون:", "o": ["شفافًا وغير واضح", "محاطًا بعناصر كثيرة", "أكبر وأقرب إلى موضع المؤشر", "أصغر وأبعد"], "a": 2}, {"q": "أي تصميم أفضل للأزرار المهمة وفق قانون Fitts؟", "o": ["روابط دقيقة في الزوايا", "أزرار كبيرة نسبيًا وسهلة الوصول", "أهداف لمس ضيقة", "أزرار صغيرة ومتباعدة جدًا"], "a": 1}, {"q": "في الأجهزة اللمسية، يوصي قانون Fitts بـ:", "o": ["تقليل حجم الأزرار قدر الإمكان", "توفير أهداف لمس كافية الحجم ومتباعدة بصورة مناسبة", "تداخل أهداف اللمس", "وضع الأزرار المهمة بعيدًا"], "a": 1}, {"q": "وضع الإجراء الأكثر استخدامًا قريبًا من منطقة الإبهام يطبّق:", "o": ["قانون Similarity", "قانون Fitts", "قانون Miller", "تأثير Goal-Gradient"], "a": 1}, {"q": "إذا كان زر الإرسال صغيرًا وبعيدًا عن مكان التركيز، فالتحسين الأنسب هو:", "o": ["تقليل حجمه أكثر", "تكبيره وتقريبه من مسار المستخدم", "إخفاؤه حتى النهاية", "تغيير لونه فقط"], "a": 1}, {"q": "يشير قانون Hick إلى أن زمن اتخاذ القرار يزداد مع:", "o": ["تنظيم الاختيارات", "تقليل عدد الخيارات", "زيادة عدد الخيارات وتعقيدها", "وضوح التسميات"], "a": 2}, {"q": "لتطبيق قانون Hick، ينبغي:", "o": ["تقليل الخيارات أو تقسيمها إلى مجموعات واضحة", "إخفاء التصنيفات", "عرض كل الخيارات دفعة واحدة دون تنظيم", "إضافة بدائل متشابهة بلا حاجة"], "a": 0}, {"q": "أي موقف يسبب عبئًا وفق قانون Hick؟", "o": ["خطوات متدرجة بسيطة", "اقتراح افتراضي مناسب", "قائمة طويلة من الخيارات غير المصنفة", "ثلاثة خيارات واضحة"], "a": 2}, {"q": "في عملية التسجيل، يساعد قانون Hick على:", "o": ["تقسيم المهمة المعقدة إلى خطوات قصيرة", "إضافة خيارات غير ضرورية", "عرض جميع الحقول والقرارات في شاشة مزدحمة", "منع التقدم التدريجي"], "a": 0}, {"q": "استخدام خيار افتراضي موصى به قد يقلل:", "o": ["سرعة النظام", "التشابه البصري", "حجم الهدف", "زمن اتخاذ القرار"], "a": 3}, {"q": "أي قانون يفسر أن كثرة البدائل قد تبطئ قرار المستخدم؟", "o": ["Law of Proximity", "Fitts's Law", "Hick's Law", "Miller's Law"], "a": 2}, {"q": "وفق قانون Miller، يستطيع الإنسان الاحتفاظ في الذاكرة العاملة بنحو:", "o": ["سبعة عناصر زائد أو ناقص عنصرين تقريبًا", "عشرين عنصرًا ثابتًا", "عدد غير محدود", "عنصر واحد فقط"], "a": 0}, {"q": "التطبيق الأهم لقانون Miller في التصميم هو:", "o": ["عرض المحتوى كله في كتلة واحدة", "تقسيم المعلومات إلى مجموعات صغيرة قابلة للإدارة", "إجبار المستخدم على الحفظ", "استخدام قوائم طويلة جدًا"], "a": 1}, {"q": "عملية تجميع المعلومات في وحدات أصغر تسمى غالبًا:", "o": ["Prototyping", "Masking", "Chunking", "Scaling"], "a": 2}, {"q": "أي مثال يطبّق قانون Miller؟", "o": ["تقسيم رقم طويل إلى مجموعات قصيرة", "دمج جميع الأقسام في قائمة واحدة", "عرض سلسلة طويلة دون فواصل", "إخفاء بنية المحتوى"], "a": 0}, {"q": "ما التحذير المرتبط بقاعدة 7±2؟", "o": ["يجب أن تحتوي كل قائمة سبعة عناصر بالضبط", "ليست مبررًا لإضافة سبعة عناصر دائمًا دون حاجة", "تمنع استخدام أقل من سبعة عناصر", "تنطبق على كل حالة بلا استثناء"], "a": 1}, {"q": "بدل الاعتماد على قدرة الذاكرة فقط، ينبغي للمصمم:", "o": ["إخفاء الخيارات السابقة", "تغيير المصطلحات باستمرار", "زيادة الحفظ المطلوب", "تقليل ما يجب تذكره وتوفير سياق واضح"], "a": 3}, {"q": "تأثير Goal-Gradient يعني أن دافعية المستخدم:", "o": ["تزداد كلما اقترب من إكمال الهدف", "لا تتغير أبدًا", "تنخفض كلما اقترب من الهدف", "تعتمد على لون الخلفية فقط"], "a": 0}, {"q": "أي عنصر يطبّق Goal-Gradient بصورة مباشرة؟", "o": ["شريط تقدم يوضح قرب إتمام المهمة", "قائمة طويلة غير مقسمة", "ألوان متشابهة فقط", "زر صغير بعيد"], "a": 0}, {"q": "إظهار أن المستخدم أكمل 80% من التسجيل يهدف إلى:", "o": ["تشجيعه على إنهاء الخطوات المتبقية", "جعله يبدأ من جديد", "إخفاء التقدم", "زيادة الغموض"], "a": 0}, {"q": "لزيادة أثر Goal-Gradient، ينبغي:", "o": ["إلغاء المكافأة النهائية", "إظهار تقدم واضح وملموس نحو الهدف", "تغيير الهدف أثناء المهمة", "إخفاء عدد الخطوات"], "a": 1}, {"q": "أي مثال يعبّر عن Goal-Gradient؟", "o": ["نص طويل بلا عناوين", "بطاقة ولاء تبيّن عدد النقاط المتبقية للمكافأة", "زر حذف صغير", "قائمة إعدادات غير مرتبة"], "a": 1}, {"q": "ينص قانون Common Region على أن العناصر:", "o": ["داخل حدود أو خلفية مشتركة تُفهم كمجموعة واحدة", "يجب أن تكون بلا إطار", "المتشابهة لونيًا فقط تُفهم منفصلة", "المتباعدة دائمًا تُفهم مرتبطة"], "a": 0}, {"q": "أي وسيلة تنشئ منطقة مشتركة؟", "o": ["زيادة المسافة بين العناصر فقط", "حذف الحدود كلها", "تغيير الخط دون تجميع", "إطار أو خلفية أو حاوية تحيط بالعناصر"], "a": 3}, {"q": "تجميع عناصر القائمة داخل Navbar واحد يطبّق:", "o": ["Prägnanz Law", "Doherty Threshold", "Hick's Law", "Law of Common Region"], "a": 3}, {"q": "ما فائدة المنطقة المشتركة؟", "o": ["فصل العناصر المرتبطة", "توضيح أن العناصر مرتبطة وظيفيًا أو معنويًا", "إبطاء التفاعل", "زيادة الغموض"], "a": 1}, {"q": "أي مثال يخرق قانون المنطقة المشتركة؟", "o": ["وضع روابط التذييل ضمن منطقة واضحة", "تجميع حقول عنوان الشحن داخل بطاقة", "وضع عناصر غير مترابطة داخل صندوق واحد دون سبب", "تجميع أدوات التحكم في لوحة واحدة"], "a": 2}, {"q": "قانون Proximity ينص على أن العناصر القريبة:", "o": ["يجب أن تكون متطابقة لونيًا", "يُنظر إليها غالبًا كمجموعة واحدة", "لا تؤثر في التنظيم", "تُعد دائمًا غير مرتبطة"], "a": 1}, {"q": "أي إجراء يطبّق قانون التقارب؟", "o": ["توزيع العناصر عشوائيًا", "إبعاد عناصر المجموعة الواحدة", "مساواة كل المسافات دون اعتبار للعلاقات", "تقريب عنوان الحقل من الحقل نفسه وإبعاده عن الحقل التالي"], "a": 3}, {"q": "استخدام المسافات البيضاء وفق Proximity يساعد على:", "o": ["توضيح المجموعات والعلاقات بين المعلومات", "إلغاء التنظيم", "زيادة الحمل الذهني", "جعل كل العناصر تبدو مجموعة واحدة"], "a": 0}, {"q": "إذا كانت بطاقة السعر أقرب إلى زر شراء منتج آخر، فقد يسبب ذلك:", "o": ["تطبيقًا لقانون Fitts فقط", "التباسًا في العلاقة بسبب التقارب الخاطئ", "زيادة سرعة النظام", "تحسينًا تلقائيًا"], "a": 1}, {"q": "الفرق الأوضح بين Common Region وProximity هو أن:", "o": ["الأول يستخدم حدودًا مشتركة، والثاني يعتمد أساسًا على المسافة", "لا فرق بينهما", "كلاهما يعتمد على زمن الاستجابة", "الأول يتعلق بالذاكرة والثاني بالحجم"], "a": 0}, {"q": "قانون Uniform Connectedness ينص على أن العناصر المتصلة بصريًا:", "o": ["لا تحتاج أي تشابه", "يجب أن تكون بعيدة", "تبدو منفصلة دائمًا", "تُفهم على أنها أكثر ارتباطًا من غير المتصلة"], "a": 3}, {"q": "أي وسيلة تحقق Uniform Connectedness؟", "o": ["خط أو شريط أو لون خلفية ممتد يربط العناصر", "زيادة المسافة فقط", "تغيير النص إلى خط غامق", "إخفاء العلاقة"], "a": 0}, {"q": "ربط مراحل عملية بخط متصل يجعلها تبدو:", "o": ["خيارات منفصلة تمامًا", "مجرد زخرفة بلا معنى", "جزءًا من تسلسل واحد", "عناصر غير مرتبطة"], "a": 2}, {"q": "ما فائدة Uniform Connectedness؟", "o": ["تقليل حجم الهدف", "تنظيم المعلومات وإظهار العلاقات بوضوح وكفاءة", "إطالة زمن القرار", "زيادة الخيارات"], "a": 1}, {"q": "قانون Prägnanz يفسر أن الإنسان يميل إلى إدراك الأشكال:", "o": ["بأكثر صورة تعقيدًا", "بشكل عشوائي", "دون أي تنظيم", "بأبسط صورة ممكنة"], "a": 3}, {"q": "وفق Prägnanz، يفضّل الدماغ:", "o": ["الأنماط البسيطة والمستقرة والواضحة", "الرسوم المزدحمة", "التفاصيل غير الضرورية", "الأشكال المعقدة بلا حاجة"], "a": 0}, {"q": "أي تصميم يطبّق Prägnanz؟", "o": ["واجهة مليئة بالزخارف المتداخلة", "مخطط دون تسلسل", "أيقونات معقدة وغامضة", "نموذج واضح بأشكال بسيطة وحقول منظمة"], "a": 3}, {"q": "ما علاقة Prägnanz بالعبء المعرفي؟", "o": ["التعقيد يقلل العبء دائمًا", "البساطة تقلل الجهد المطلوب لفهم الواجهة", "لا توجد علاقة", "الأشكال البسيطة تزيد الحفظ"], "a": 1}, {"q": "قانون Similarity يعني أن العناصر المتشابهة:", "o": ["لا ينبغي تكرار شكلها", "تُفهم كعناصر منفصلة دائمًا", "يجب أن تكون داخل إطار", "يُنظر إليها على أنها مرتبطة أو تؤدي وظيفة متقاربة"], "a": 3}, {"q": "يمكن تحقيق التشابه من خلال:", "o": ["زمن الاستجابة فقط", "المسافة فقط", "عدد القرارات فقط", "اللون والشكل والحجم والاتجاه والطباعة"], "a": 3}, {"q": "استخدام اللون نفسه لكل الأزرار الأساسية يساعد المستخدم على:", "o": ["اعتبارها نصوصًا غير تفاعلية", "تمييز أنها تنتمي إلى فئة وظيفية واحدة", "نسيان وظيفتها", "فصلها عن بعضها"], "a": 1}, {"q": "ما الاحتياط المهم عند تطبيق Similarity؟", "o": ["أن نجعل كل العناصر متطابقة", "ألا نجعل عناصر مختلفة الوظيفة متشابهة بطريقة مضللة", "أن نستخدم لونًا مختلفًا لكل عنصر", "أن نلغي الاتساق"], "a": 1}];
+const tf = [{"q": "قانون Jakob يفترض أن المستخدمين ينقلون توقعاتهم من المواقع والمنتجات التي يعرفونها إلى المنتج الجديد.", "a": true}, {"q": "قانون Jakob يشجع على تغيير الأنماط المألوفة حتى لو لم توجد حاجة وظيفية.", "a": false}, {"q": "التأثير الجمالي قد يجعل المستخدم يرى التصميم الجميل أسهل استخدامًا.", "a": true}, {"q": "الجمال البصري يعالج جميع مشكلات قابلية الاستخدام تلقائيًا.", "a": false}, {"q": "عتبة Doherty ترتبط بسرعة استجابة النظام والمحافظة على تدفق التفاعل.", "a": true}, {"q": "ترك الشاشة بلا أي تغذية راجعة أثناء الانتظار يطبق Doherty Threshold بصورة جيدة.", "a": false}, {"q": "وفق قانون Fitts، الأهداف الكبيرة والقريبة أسهل وصولًا من الأهداف الصغيرة والبعيدة.", "a": true}, {"q": "قانون Fitts يوصي بتصغير الأزرار المهمة في الواجهات اللمسية.", "a": false}, {"q": "قانون Hick يربط زيادة الخيارات بزيادة زمن اتخاذ القرار.", "a": true}, {"q": "تقسيم الخيارات إلى مجموعات واضحة قد يقلل العبء الناتج عن قانون Hick.", "a": true}, {"q": "قانون Miller يعني أن الذاكرة العاملة غير محدودة.", "a": false}, {"q": "تقسيم المعلومات إلى وحدات صغيرة يساعد على تطبيق قانون Miller.", "a": true}, {"q": "قاعدة 7±2 تعني أن كل قائمة يجب أن تحتوي سبعة عناصر بالضبط.", "a": false}, {"q": "يزداد الدافع غالبًا كلما شعر المستخدم أنه اقترب من تحقيق هدفه.", "a": true}, {"q": "إخفاء التقدم عن المستخدم يقوي تأثير Goal-Gradient.", "a": false}, {"q": "العناصر داخل إطار أو خلفية مشتركة قد تُفهم كمجموعة واحدة.", "a": true}, {"q": "قانون Common Region يعتمد فقط على تشابه اللون ولا يستخدم الحدود.", "a": false}, {"q": "العناصر القريبة من بعضها تُفهم غالبًا على أنها مرتبطة وفق قانون Proximity.", "a": true}, {"q": "تساوي جميع المسافات بين العناصر يوضح العلاقات دائمًا.", "a": false}, {"q": "ربط عناصر بخط أو شريط بصري يمكن أن يطبق Uniform Connectedness.", "a": true}, {"q": "العناصر المتصلة بصريًا تبدو أقل ارتباطًا من غير المتصلة.", "a": false}, {"q": "قانون Prägnanz يشير إلى ميل الإنسان لفهم الأشكال بأبسط تنظيم ممكن.", "a": true}, {"q": "زيادة التعقيد والزخارف غير الضرورية تدعم Prägnanz.", "a": false}, {"q": "العناصر المتشابهة في اللون أو الشكل قد تُفهم كأنها تنتمي إلى المجموعة نفسها.", "a": true}, {"q": "ينبغي جعل الأزرار ذات الوظائف المختلفة متشابهة تمامًا حتى لا يتشتت المستخدم.", "a": false}, {"q": "يمكن لقانون Similarity أن يساعد في بناء اتساق بصري ووظيفي.", "a": true}, {"q": "قانون Hick وقانون Fitts يدرسان الشيء نفسه تمامًا.", "a": false}, {"q": "يمكن الجمع بين أكثر من قانون UX في الشاشة نفسها.", "a": true}, {"q": "هدف قوانين UX هو زيادة الحمل المعرفي وجعل التفاعل أكثر تعقيدًا.", "a": false}, {"q": "التطبيق الجيد لقوانين UX يهدف إلى جعل الواجهة أوضح وأسرع وأسهل فهمًا واستخدامًا.", "a": true}];
+const quiz = document.getElementById('quiz');
+
+function render() {
+  quiz.innerHTML = '';
+  mcq.forEach((item,i) => {
+    const el = document.createElement('article');
+    el.className='question'; el.dataset.type='mcq';
+    el.innerHTML = `<div class="qtop"><span class="num">${i+1}</span><div class="qtext">${item.q}</div><span class="type">اختيار من متعدد</span></div>
+      <div class="options">${item.o.map((o,j)=>`<label class="option"><input type="radio" name="mcq${i}" value="${j}"><span>${o}</span></label>`).join('')}</div>
+      <div class="explanation" id="exp-mcq-${i}"></div>`;
+    quiz.appendChild(el);
+  });
+  tf.forEach((item,i) => {
+    const n=mcq.length+i+1;
+    const el=document.createElement('article');
+    el.className='question'; el.dataset.type='tf';
+    el.innerHTML=`<div class="qtop"><span class="num">${n}</span><div class="qtext">${item.q}</div><span class="type">صح أو خطأ</span></div>
+      <div class="options">
+      <label class="option"><input type="radio" name="tf${i}" value="true"><span>صح</span></label>
+      <label class="option"><input type="radio" name="tf${i}" value="false"><span>خطأ</span></label>
+      </div><div class="explanation" id="exp-tf-${i}"></div>`;
+    quiz.appendChild(el);
+  });
+  document.querySelectorAll('input').forEach(x=>x.addEventListener('change',updateProgress));
+}
+function updateProgress(){
+ const answered=document.querySelectorAll('input:checked').length;
+ const pct=Math.round(answered/(mcq.length+tf.length)*100);
+ document.getElementById('progressBar').style.width=pct+'%';
+ document.getElementById('progressText').textContent=pct+'%';
+}
+function submitQuiz(){
+ let score=0, answered=0;
+ mcq.forEach((item,i)=>{
+   const chosen=document.querySelector(`input[name="mcq${i}"]:checked`);
+   const labels=[...document.querySelectorAll(`input[name="mcq${i}"]`)].map(x=>x.closest('.option'));
+   labels.forEach((l,j)=>{l.classList.remove('correct','wrong'); if(j===item.a) l.classList.add('correct')});
+   const exp=document.getElementById(`exp-mcq-${i}`);
+   if(chosen){answered++; if(+chosen.value===item.a){score++;exp.className='explanation show good';exp.textContent='إجابة صحيحة';}else{chosen.closest('.option').classList.add('wrong');exp.className='explanation show bad';exp.textContent='الإجابة الصحيحة: '+item.o[item.a];}}
+   else{exp.className='explanation show bad';exp.textContent='لم تتم الإجابة — الإجابة الصحيحة: '+item.o[item.a];}
+ });
+ tf.forEach((item,i)=>{
+   const chosen=document.querySelector(`input[name="tf${i}"]:checked`);
+   const labels=[...document.querySelectorAll(`input[name="tf${i}"]`)].map(x=>x.closest('.option'));
+   labels.forEach((l,j)=>{l.classList.remove('correct','wrong'); const val=j===0; if(val===item.a)l.classList.add('correct')});
+   const exp=document.getElementById(`exp-tf-${i}`);
+   if(chosen){answered++; const val=chosen.value==='true'; if(val===item.a){score++;exp.className='explanation show good';exp.textContent='إجابة صحيحة';}else{chosen.closest('.option').classList.add('wrong');exp.className='explanation show bad';exp.textContent='الإجابة الصحيحة: '+(item.a?'صح':'خطأ');}}
+   else{exp.className='explanation show bad';exp.textContent='لم تتم الإجابة — الإجابة الصحيحة: '+(item.a?'صح':'خطأ');}
+ });
+ const total=mcq.length+tf.length,pct=Math.round(score/total*100);
+ const result=document.getElementById('result');result.classList.add('show');
+ document.getElementById('scoreValue').textContent=pct+'%';
+ document.getElementById('scoreCircle').style.setProperty('--pct',pct+'%');
+ document.getElementById('resultTitle').textContent=pct>=85?'ممتاز جداً!':pct>=70?'نتيجة جيدة':pct>=50?'تحتاج إلى مراجعة إضافية':'راجع الفصل بعناية';
+ document.getElementById('resultDetails').textContent=`أجبت عن ${answered} من ${total}، وحصلت على ${score} إجابة صحيحة.`;
+ window.scrollTo({top:document.querySelector('.shell').offsetTop-85,behavior:'smooth'});
+}
+function resetQuiz(){
+ document.querySelectorAll('input').forEach(x=>{x.checked=false;x.disabled=false});
+ document.querySelectorAll('.option').forEach(x=>x.classList.remove('correct','wrong'));
+ document.querySelectorAll('.explanation').forEach(x=>{x.className='explanation';x.textContent=''});
+ document.getElementById('result').classList.remove('show');updateProgress();window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('.filter button').forEach(btn=>btn.addEventListener('click',()=>{
+ document.querySelectorAll('.filter button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
+ const f=btn.dataset.filter;document.querySelectorAll('.question').forEach(q=>q.style.display=(f==='all'||q.dataset.type===f)?'block':'none');
+}));
+render();
+</script>
+</body>
+</html>

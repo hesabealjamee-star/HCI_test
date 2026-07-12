@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HCI Interactive Learning</title>
+<style>
+:root {
+  --primary:#4338ca;
+  --primary2:#7c3aed;
+  --accent:#06b6d4;
+  --dark:#0f172a;
+  --text:#182033;
+  --muted:#667085;
+  --bg:#f5f7ff;
+  --card:#ffffff;
+  --border:#e5e7eb;
+  --shadow:0 20px 60px rgba(67,56,202,.13);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;
+  color:var(--text);
+  background:
+    radial-gradient(circle at 8% 4%,rgba(124,58,237,.11),transparent 27%),
+    radial-gradient(circle at 93% 7%,rgba(6,182,212,.12),transparent 30%),
+    linear-gradient(180deg,#fbfcff 0%,var(--bg) 65%,#eef2ff 100%);
+  overflow-x:hidden;
+}
+a{color:inherit}
+header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(255,255,255,.88);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid rgba(229,231,235,.85);
+}
+.nav{
+  max-width:1220px;margin:auto;padding:14px 22px;
+  display:flex;align-items:center;justify-content:space-between;gap:22px;
+}
+.brand{display:flex;align-items:center;gap:11px;font-weight:900;color:var(--primary);white-space:nowrap}
+.brand-badge{
+  width:44px;height:44px;border-radius:15px;
+  display:grid;place-items:center;color:#fff;
+  background:linear-gradient(135deg,var(--primary),var(--primary2));
+  box-shadow:0 12px 26px rgba(67,56,202,.28);
+}
+.links{display:flex;gap:5px;direction:ltr;flex-wrap:wrap;justify-content:center}
+.links a{
+  text-decoration:none;color:#475467;font-size:14px;font-weight:750;
+  padding:9px 11px;border-radius:10px;transition:.2s;
+}
+.links a:hover,.links a.active{background:#eef2ff;color:var(--primary)}
+.hero{
+  min-height:720px;display:grid;place-items:center;position:relative;
+  padding:70px 22px 45px;overflow:hidden;
+}
+.hero::before{
+  content:"";position:absolute;width:520px;height:520px;border-radius:50%;
+  border:1px solid rgba(67,56,202,.1);left:-250px;top:30px;
+  box-shadow:0 0 0 55px rgba(67,56,202,.025),0 0 0 110px rgba(67,56,202,.02);
+}
+.hero-grid{
+  width:min(1220px,100%);display:grid;grid-template-columns:1.07fr .93fr;
+  align-items:center;gap:60px;position:relative;z-index:2;
+}
+.kicker{
+  display:inline-flex;align-items:center;gap:8px;padding:8px 13px;
+  background:#eef2ff;color:var(--primary);border:1px solid #dbe3ff;
+  border-radius:999px;font-weight:850;font-size:13px;
+}
+.kicker::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 5px rgba(6,182,212,.12)}
+h1{font-size:clamp(42px,7vw,76px);line-height:1.08;margin:18px 0 18px;letter-spacing:-2px}
+.gradient-text{
+  background:linear-gradient(135deg,var(--primary),var(--primary2),var(--accent));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero p{font-size:18px;line-height:2;color:var(--muted);max-width:690px;margin:0}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{
+  text-decoration:none;padding:14px 21px;border-radius:14px;font-weight:850;
+  display:inline-flex;align-items:center;gap:10px;transition:.22s;
+}
+.btn-primary{color:#fff;background:linear-gradient(135deg,var(--primary),var(--primary2));box-shadow:0 15px 30px rgba(67,56,202,.23)}
+.btn-secondary{background:#fff;border:1px solid var(--border);color:#344054}
+.btn:hover{transform:translateY(-3px)}
+.quick-stats{display:flex;gap:24px;flex-wrap:wrap;margin-top:32px}
+.quick-stat strong{font-size:25px;display:block;color:var(--dark)}
+.quick-stat span{font-size:13px;color:var(--muted)}
+.visual-wrap{position:relative;min-height:500px;display:grid;place-items:center}
+.orbit{
+  position:absolute;width:440px;height:440px;border-radius:50%;
+  border:1px dashed rgba(67,56,202,.22);animation:spin 24s linear infinite;
+}
+.orbit::after{
+  content:"";position:absolute;width:18px;height:18px;border-radius:50%;
+  background:var(--accent);top:48px;right:52px;box-shadow:0 0 0 10px rgba(6,182,212,.12);
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.dashboard{
+  width:min(440px,100%);background:rgba(255,255,255,.93);
+  border:1px solid rgba(229,231,235,.9);border-radius:28px;
+  padding:24px;box-shadow:var(--shadow);position:relative;z-index:2;
+}
+.dashboard-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.dashboard-head strong{font-size:18px}
+.live-dot{display:flex;align-items:center;gap:7px;color:#067647;font-size:12px;font-weight:800}
+.live-dot::before{content:"";width:8px;height:8px;border-radius:50%;background:#12b76a;box-shadow:0 0 0 5px #ecfdf3}
+.chart-wrap{height:210px;display:flex;align-items:flex-end;gap:12px;padding:15px 7px 4px;border-bottom:1px solid var(--border)}
+.bar-col{flex:1;height:100%;display:flex;align-items:flex-end;justify-content:center;position:relative}
+.bar{
+  width:100%;max-width:42px;border-radius:12px 12px 5px 5px;
+  background:linear-gradient(180deg,var(--primary2),var(--primary));
+  height:var(--h);position:relative;transition:.35s;
+  box-shadow:0 10px 25px rgba(67,56,202,.18);
+}
+.bar:hover{transform:translateY(-8px);filter:saturate(1.15)}
+.bar::before{
+  content:attr(data-value);position:absolute;top:-29px;left:50%;transform:translateX(-50%);
+  font-size:12px;font-weight:900;color:var(--primary);opacity:0;transition:.2s;
+}
+.bar:hover::before{opacity:1}
+.chart-labels{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;text-align:center;padding-top:10px;font-size:12px;color:var(--muted)}
+.mini-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.mini{background:#f8faff;border:1px solid #edf0ff;border-radius:14px;padding:13px;text-align:center}
+.mini strong{font-size:18px;display:block;color:var(--primary)}
+.mini span{font-size:11px;color:var(--muted)}
+.floating-note{
+  position:absolute;background:#fff;border:1px solid var(--border);border-radius:16px;
+  box-shadow:0 13px 30px rgba(16,24,40,.1);padding:12px 15px;font-weight:800;
+  z-index:4;animation:float 4s ease-in-out infinite;
+}
+.note-one{left:-15px;top:58px;color:var(--primary)}
+.note-two{right:-5px;bottom:70px;color:#0e7490;animation-delay:-2s}
+@keyframes float{50%{transform:translateY(-10px)}}
+section{padding:90px 22px}
+.section-inner{max-width:1220px;margin:auto}
+.section-head{max-width:780px;margin:0 auto 40px;text-align:center}
+.section-head span{color:var(--primary);font-weight:900;font-size:13px;letter-spacing:.5px}
+.section-head h2{font-size:clamp(31px,5vw,49px);margin:10px 0 12px;line-height:1.25}
+.section-head p{color:var(--muted);line-height:1.9;margin:0}
+.chapters-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.chapter-card{
+  background:rgba(255,255,255,.92);border:1px solid var(--border);
+  border-radius:23px;padding:23px;box-shadow:0 10px 35px rgba(16,24,40,.055);
+  position:relative;overflow:hidden;transition:.25s;
+}
+.chapter-card::after{
+  content:"";position:absolute;width:130px;height:130px;border-radius:50%;
+  background:linear-gradient(135deg,rgba(124,58,237,.08),rgba(6,182,212,.06));
+  left:-55px;bottom:-60px;
+}
+.chapter-card:hover{transform:translateY(-8px);box-shadow:0 22px 48px rgba(67,56,202,.12);border-color:#c7d2fe}
+.chapter-top{display:flex;justify-content:space-between;align-items:center}
+.chapter-icon{
+  width:48px;height:48px;border-radius:16px;display:grid;place-items:center;
+  background:linear-gradient(135deg,#eef2ff,#ecfeff);font-size:24px;color:var(--primary);
+}
+.chapter-number{font-size:31px;font-weight:950;color:#e0e7ff}
+.chapter-tag{display:inline-block;margin-top:18px;color:var(--primary);font-size:12px;font-weight:900;background:#eef2ff;padding:6px 10px;border-radius:999px}
+.chapter-card h3{font-size:21px;margin:14px 0 5px}
+.chapter-card h4{font-size:16px;margin:0;color:#475467}
+.chapter-card p{color:var(--muted);line-height:1.8;font-size:14px;min-height:76px}
+.chapter-meta{display:flex;gap:7px;flex-wrap:wrap;margin:18px 0}
+.chapter-meta span{font-size:11px;font-weight:800;padding:6px 8px;border-radius:8px;background:#f8fafc;color:#475467;border:1px solid #edf0f4}
+.chapter-link{text-decoration:none;font-weight:900;color:var(--primary);display:flex;align-items:center;justify-content:space-between;position:relative;z-index:2}
+.feature-section{background:linear-gradient(135deg,#111827,#312e81 58%,#0e7490);color:#fff;position:relative;overflow:hidden}
+.feature-section::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:rgba(255,255,255,.04);right:-160px;top:-160px}
+.features{display:grid;grid-template-columns:1fr 1.1fr;gap:55px;align-items:center;position:relative;z-index:2}
+.feature-copy h2{font-size:clamp(33px,5vw,50px);margin:12px 0}
+.feature-copy p{color:#dbe4ff;line-height:1.9}
+.feature-list{display:grid;gap:13px}
+.feature-item{display:flex;gap:13px;align-items:flex-start;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);padding:15px;border-radius:15px}
+.feature-check{width:30px;height:30px;min-width:30px;border-radius:10px;background:rgba(6,182,212,.22);display:grid;place-items:center;color:#67e8f9;font-weight:900}
+.feature-item strong{display:block;margin-bottom:4px}
+.feature-item span{font-size:13px;color:#cbd5e1;line-height:1.7}
+.timeline{display:grid;gap:16px;position:relative}
+.timeline::before{content:"";position:absolute;right:22px;top:18px;bottom:18px;width:2px;background:linear-gradient(var(--accent),rgba(255,255,255,.1))}
+.step{display:flex;gap:17px;align-items:flex-start;position:relative}
+.step-num{width:46px;height:46px;min-width:46px;border-radius:15px;background:#fff;color:var(--primary);display:grid;place-items:center;font-weight:950;z-index:2}
+.step-card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:15px 17px;flex:1}
+.step-card strong{display:block;margin-bottom:4px}
+.step-card span{color:#cbd5e1;font-size:13px;line-height:1.7}
+.cta-section{padding-top:80px}
+.cta{
+  max-width:1220px;margin:auto;border-radius:28px;padding:38px;
+  background:linear-gradient(135deg,#fff,#f5f3ff);border:1px solid #ddd6fe;
+  display:flex;align-items:center;justify-content:space-between;gap:25px;
+  box-shadow:var(--shadow);position:relative;overflow:hidden;
+}
+.cta::after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:rgba(124,58,237,.07);left:-80px;bottom:-120px}
+.cta h2{margin:0 0 8px;font-size:30px}
+.cta p{margin:0;color:var(--muted)}
+footer{background:#111827;color:#cbd5e1;text-align:center;padding:30px 15px;margin-top:90px}
+footer strong{color:#fff}
+.reveal{opacity:0;transform:translateY(24px);transition:.7s ease}
+.reveal.show{opacity:1;transform:none}
+@media(max-width:1000px){
+  .hero-grid,.features{grid-template-columns:1fr}
+  .visual-wrap{min-height:460px}
+  .chapters-grid{grid-template-columns:repeat(2,1fr)}
+  .links{display:none}
+}
+@media(max-width:650px){
+  .hero{padding-top:45px}
+  .hero-grid{gap:30px}
+  h1{font-size:43px;letter-spacing:-1px}
+  .quick-stats{gap:16px}
+  .visual-wrap{min-height:400px}
+  .orbit{width:340px;height:340px}
+  .dashboard{padding:18px}
+  .floating-note{display:none}
+  .chapters-grid{grid-template-columns:1fr}
+  .mini-cards{grid-template-columns:1fr}
+  .cta{align-items:flex-start;flex-direction:column;padding:28px 22px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <nav class="nav">
+    <div class="brand"><span class="brand-badge">HCI</span><span>Interactive Learning</span></div>
+    <div class="links">
+      <a class="active" href="index.html">Home</a>
+      <a href="hci_chapter1_quiz.html">Chapter 1</a>
+      <a href="hci_chapter2_quiz.html">Chapter 2</a>
+      <a href="hci_chapter3_quiz.html">Chapter 3</a>
+      <a href="hci_chapter4_quiz.html">Chapter 4</a>
+      <a href="hci_chapter5_quiz.html">Chapter 5</a>
+      <a href="hci_chapter6_quiz.html">Chapter 6</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-grid">
+      <div>
+        <span class="kicker">HCI Interactive Exam Hub</span>
+        <h1>تعلّم، اختبر نفسك، <span class="gradient-text">وتقدّم بثقة.</span></h1>
+        <p>
+          منصة تفاعلية شاملة لمقرر التفاعل بين الإنسان والحاسوب، تجمع ستة فصول،
+          540 سؤالًا، تصحيحًا مباشرًا وتجربة موحّدة تساعدك على المراجعة بطريقة منظمة وجميلة.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#chapters">ابدأ من الفصل الأول <span>←</span></a>
+          <a class="btn btn-secondary" href="#how">كيف تعمل المنصة؟</a>
+        </div>
+        <div class="quick-stats">
+          <div class="quick-stat"><strong>6</strong><span>فصول مترابطة</span></div>
+          <div class="quick-stat"><strong>540</strong><span>سؤالًا تفاعليًا</span></div>
+          <div class="quick-stat"><strong>100%</strong><span>تصحيح مباشر</span></div>
+        </div>
+      </div>
+
+      <div class="visual-wrap">
+        <div class="orbit"></div>
+        <div class="floating-note note-one">90 سؤالًا لكل فصل</div>
+        <div class="floating-note note-two">نتيجة فورية ✦</div>
+        <div class="dashboard">
+          <div class="dashboard-head">
+            <strong>Quiz Overview</strong>
+            <span class="live-dot">Interactive</span>
+          </div>
+          <div class="chart-wrap" aria-label="رسم تفاعلي لعدد الأسئلة في الفصول">
+            <div class="bar-col"><div class="bar" style="--h:72%" data-value="Ch 1 • 90"></div></div>
+            <div class="bar-col"><div class="bar" style="--h:84%" data-value="Ch 2 • 90"></div></div>
+            <div class="bar-col"><div class="bar" style="--h:67%" data-value="Ch 3 • 90"></div></div>
+            <div class="bar-col"><div class="bar" style="--h:90%" data-value="Ch 4 • 90"></div></div>
+            <div class="bar-col"><div class="bar" style="--h:78%" data-value="Ch 5 • 90"></div></div>
+            <div class="bar-col"><div class="bar" style="--h:96%" data-value="Ch 6 • 90"></div></div>
+          </div>
+          <div class="chart-labels">
+            <span>Ch 1</span><span>Ch 2</span><span>Ch 3</span>
+            <span>Ch 4</span><span>Ch 5</span><span>Ch 6</span>
+          </div>
+          <div class="mini-cards">
+            <div class="mini"><strong>60</strong><span>MCQ / Chapter</span></div>
+            <div class="mini"><strong>30</strong><span>True / False</span></div>
+            <div class="mini"><strong>90</strong><span>Total Questions</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="chapters">
+    <div class="section-inner">
+      <div class="section-head reveal">
+        <span>YOUR LEARNING PATH</span>
+        <h2>ستة فصول، رحلة واحدة متكاملة</h2>
+        <p>ابدأ من أي فصل، راجع أفكارك، ثم شاهد تصحيحك مباشرة بعد تسليم الاختبار.</p>
+      </div>
+      <div class="chapters-grid">
+        
+    <article class="chapter-card reveal">
+      <div class="chapter-top">
+        <span class="chapter-icon">✦</span>
+        <span class="chapter-number">01</span>
+      </div>
+      <span class="chapter-tag">Foundations</span>
+      <h3>Interaction Design Basics</h3>
+      <h4>أساسيات التصميم التفاعلي</h4>
+      <p>HCI، مراحل التصميم، قابلية الاستخدام، مبادئ الواجهات وتجربة المستخدم.</p>
+      <div class="chapter-meta">
+        <span>90 سؤالاً</span>
+        <span>60 MCQ</span>
+        <span>30 T/F</span>
+      </div>
+      <a class="chapter-link" href="hci_chapter1_quiz.html">
+        ابدأ اختبار الفصل
+        <span>←</span>
+      </a>
+    </article>
+    
+
+    <article class="chapter-card reveal">
+      <div class="chapter-top">
+        <span class="chapter-icon">◎</span>
+        <span class="chapter-number">02</span>
+      </div>
+      <span class="chapter-tag">Research</span>
+      <h3>Understanding Users</h3>
+      <h4>فهم المستخدمين وتجربة المستخدم</h4>
+      <p>UX Honeycomb، رحلة المستخدم، المقابلات، الاستبيانات وتحليل النتائج.</p>
+      <div class="chapter-meta">
+        <span>90 سؤالاً</span>
+        <span>60 MCQ</span>
+        <span>30 T/F</span>
+      </div>
+      <a class="chapter-link" href="hci_chapter2_quiz.html">
+        ابدأ اختبار الفصل
+        <span>←</span>
+      </a>
+    </article>
+    
+
+    <article class="chapter-card reveal">
+      <div class="chapter-top">
+        <span class="chapter-icon">⌘</span>
+        <span class="chapter-number">03</span>
+      </div>
+      <span class="chapter-tag">Structure</span>
+      <h3>Persona & Wireframe</h3>
+      <h4>الشخصية والمخطط الشبكي</h4>
+      <p>Persona، إرشادات Wireframe، User Flow وربط المستخدم بالواجهة.</p>
+      <div class="chapter-meta">
+        <span>90 سؤالاً</span>
+        <span>60 MCQ</span>
+        <span>30 T/F</span>
+      </div>
+      <a class="chapter-link" href="hci_chapter3_quiz.html">
+        ابدأ اختبار الفصل
+        <span>←</span>
+      </a>
+    </article>
+    
+
+    <article class="chapter-card reveal">
+      <div class="chapter-top">
+        <span class="chapter-icon">◉</span>
+        <span class="chapter-number">04</span>
+      </div>
+      <span class="chapter-tag">Visual Design</span>
+      <h3>Colors & Typography</h3>
+      <h4>نظرية الألوان والخطوط</h4>
+      <p>دلالات الألوان، التباين، العجلة اللونية، الخطوط والمقروئية.</p>
+      <div class="chapter-meta">
+        <span>90 سؤالاً</span>
+        <span>60 MCQ</span>
+        <span>30 T/F</span>
+      </div>
+      <a class="chapter-link" href="hci_chapter4_quiz.html">
+        ابدأ اختبار الفصل
+        <span>←</span>
+      </a>
+    </article>
+    
+
+    <article class="chapter-card reveal">
+      <div class="chapter-top">
+        <span class="chapter-icon">⌁</span>
+        <span class="chapter-number">05</span>
+      </div>
+      <span class="chapter-tag">Psychology</span>
+      <h3>UX Laws</h3>
+      <h4>قوانين تجربة المستخدم</h4>
+      <p>Jakob، Fitts، Hick، Miller، Gestalt وغيرها من قوانين UX المهمة.</p>
+      <div class="chapter-meta">
+        <span>90 سؤالاً</span>
+        <span>60 MCQ</span>
+        <span>30 T/F</span>
+      </div>
+      <a class="chapter-link" href="hci_chapter5_quiz.html">
+        ابدأ اختبار الفصل
+        <span>←</span>
+      </a>
+    </article>
+    
+
+    <article class="chapter-card reveal">
+      <div class="chapter-top">
+        <span class="chapter-icon">◇</span>
+        <span class="chapter-number">06</span>
+      </div>
+      <span class="chapter-tag">Professional</span>
+      <h3>UX Principles & Specialists</h3>
+      <h4>قواعد وتخصصات تجربة المستخدم</h4>
+      <p>مبادئ نفسية، تخصصات UX، الثقافة، الوصول والأخلاقيات المهنية.</p>
+      <div class="chapter-meta">
+        <span>90 سؤالاً</span>
+        <span>60 MCQ</span>
+        <span>30 T/F</span>
+      </div>
+      <a class="chapter-link" href="hci_chapter6_quiz.html">
+        ابدأ اختبار الفصل
+        <span>←</span>
+      </a>
+    </article>
+    
+      </div>
+    </div>
+  </section>
+
+  <section class="feature-section" id="how">
+    <div class="section-inner features">
+      <div class="feature-copy reveal">
+        <span class="kicker" style="background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.12)">SMART REVIEW EXPERIENCE</span>
+        <h2>ليست مجرد صفحات أسئلة</h2>
+        <p>كل فصل مصمم ليمنحك تجربة مراجعة واضحة، متدرجة، وسريعة الفهم قبل الامتحان.</p>
+        <div class="feature-list">
+          <div class="feature-item">
+            <span class="feature-check">✓</span>
+            <div><strong>تصحيح تفصيلي</strong><span>تظهر الإجابة الصحيحة مباشرة مع تمييز إجابتك الخاطئة.</span></div>
+          </div>
+          <div class="feature-item">
+            <span class="feature-check">✓</span>
+            <div><strong>متابعة الإنجاز</strong><span>شريط حي يوضح نسبة الأسئلة التي أجبت عنها أثناء الاختبار.</span></div>
+          </div>
+          <div class="feature-item">
+            <span class="feature-check">✓</span>
+            <div><strong>تصميم متجاوب</strong><span>تجربة مريحة على الحاسوب واللوحي والهاتف.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline reveal">
+        <div class="step">
+          <span class="step-num">1</span>
+          <div class="step-card"><strong>اختر الفصل</strong><span>انتقل مباشرة إلى الموضوع الذي ترغب في مراجعته.</span></div>
+        </div>
+        <div class="step">
+          <span class="step-num">2</span>
+          <div class="step-card"><strong>حل 90 سؤالًا</strong><span>60 سؤال اختيار من متعدد و30 سؤال صح أو خطأ.</span></div>
+        </div>
+        <div class="step">
+          <span class="step-num">3</span>
+          <div class="step-card"><strong>سلّم الاختبار</strong><span>احصل على نتيجتك ونسبة الإنجاز والتصحيح الكامل.</span></div>
+        </div>
+        <div class="step">
+          <span class="step-num">4</span>
+          <div class="step-card"><strong>أعد المحاولة</strong><span>راجع أخطاءك وكرر الاختبار حتى تثبت المعلومات.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <div class="cta reveal">
+      <div>
+        <h2>جاهز لبدء أول اختبار؟</h2>
+        <p>ابدأ بأساسيات التصميم التفاعلي، ثم تابع رحلتك حتى الفصل السادس.</p>
+      </div>
+      <a class="btn btn-primary" href="hci_chapter1_quiz.html">ابدأ Chapter 1 <span>←</span></a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  تم التطوير من قبل <strong>Tech Blogger Team</strong>
+</footer>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) entry.target.classList.add('show');
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+document.querySelectorAll('.bar').forEach(bar => {
+  bar.addEventListener('click', () => {
+    document.querySelectorAll('.bar').forEach(b => b.style.opacity = '.45');
+    bar.style.opacity = '1';
+    setTimeout(() => {
+      document.querySelectorAll('.bar').forEach(b => b.style.opacity = '1');
+    }, 1000);
+  });
+});
+</script>
+</body>
+</html>

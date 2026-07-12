@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HCI Chapter 1 Interactive Quiz</title>
+<style>
+:root {
+  --primary:#4338ca; --primary2:#7c3aed; --accent:#06b6d4;
+  --bg:#f5f7ff; --card:#ffffff; --text:#182033; --muted:#667085;
+  --success:#138a56; --danger:#d92d20; --border:#e5e7eb;
+  --shadow:0 18px 55px rgba(67,56,202,.12);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:
+radial-gradient(circle at 10% 0%,rgba(124,58,237,.10),transparent 28%),
+radial-gradient(circle at 90% 6%,rgba(6,182,212,.10),transparent 30%),var(--bg);color:var(--text)}
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(16px);border-bottom:1px solid rgba(229,231,235,.85)}
+.nav{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:14px 22px;gap:20px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:900;color:var(--primary);white-space:nowrap}
+.brand-badge{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--primary),var(--primary2));color:#fff;display:grid;place-items:center;box-shadow:0 10px 25px rgba(67,56,202,.28)}
+.links{display:flex;gap:6px;align-items:center;direction:ltr;flex-wrap:wrap}
+.links a{text-decoration:none;color:#475467;padding:9px 12px;border-radius:10px;font-size:14px;font-weight:700}
+.links a:hover,.links a.active{background:#eef2ff;color:var(--primary)}
+.hero{max-width:1200px;margin:34px auto 20px;padding:0 22px}
+.hero-card{background:linear-gradient(135deg,#312e81 0%,#5b21b6 55%,#0e7490 120%);border-radius:28px;color:white;padding:34px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero-card:before,.hero-card:after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.08)}
+.hero-card:before{width:260px;height:260px;left:-70px;top:-110px}
+.hero-card:after{width:180px;height:180px;right:-35px;bottom:-90px}
+.eyebrow{display:inline-flex;background:rgba(255,255,255,.14);padding:8px 13px;border-radius:999px;font-weight:800;font-size:13px}
+h1{font-size:clamp(28px,5vw,48px);margin:15px 0 10px;line-height:1.25}
+.hero p{max-width:760px;line-height:1.9;margin:0;color:#e8e7ff}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:25px;max-width:650px}
+.stat{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:14px;text-align:center}
+.stat strong{font-size:24px;display:block}
+.shell{max-width:1200px;margin:0 auto;padding:0 22px 50px;display:grid;grid-template-columns:270px 1fr;gap:24px;align-items:start}
+.sidebar{position:sticky;top:92px;background:var(--card);border:1px solid var(--border);border-radius:22px;padding:18px;box-shadow:0 12px 35px rgba(16,24,40,.06)}
+.progress-title{display:flex;justify-content:space-between;font-weight:800;margin-bottom:10px}
+.progress{height:11px;background:#eef2f6;border-radius:999px;overflow:hidden}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--primary2),var(--accent));transition:.3s}
+.side-btn{width:100%;border:0;border-radius:13px;padding:12px 14px;margin-top:10px;font-weight:800;cursor:pointer}
+.primary{color:white;background:linear-gradient(135deg,var(--primary),var(--primary2))}
+.secondary{background:#f2f4f7;color:#344054}
+.side-note{font-size:13px;line-height:1.7;color:var(--muted);margin-top:14px}
+.quiz-head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:10px 0 16px}
+.quiz-head h2{margin:0;font-size:24px}
+.filter{display:flex;gap:8px;flex-wrap:wrap}
+.filter button{border:1px solid var(--border);background:#fff;padding:9px 13px;border-radius:999px;cursor:pointer;font-weight:800;color:#475467}
+.filter button.active{background:#eef2ff;color:var(--primary);border-color:#c7d2fe}
+.question{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:22px;margin-bottom:16px;box-shadow:0 8px 26px rgba(16,24,40,.045);transition:.2s}
+.question:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(16,24,40,.075)}
+.qtop{display:flex;gap:12px;align-items:flex-start}
+.num{min-width:38px;height:38px;border-radius:12px;background:#eef2ff;color:var(--primary);display:grid;place-items:center;font-weight:900}
+.qtext{font-weight:800;line-height:1.8;font-size:17px}
+.type{margin-right:auto;white-space:nowrap;font-size:12px;font-weight:900;padding:6px 9px;border-radius:999px;background:#ecfeff;color:#0e7490}
+.options{display:grid;gap:10px;margin-top:17px}
+.option{display:flex;gap:11px;align-items:flex-start;border:1px solid var(--border);border-radius:14px;padding:13px 14px;cursor:pointer;transition:.2s;background:#fff}
+.option:hover{border-color:#a5b4fc;background:#fafaff}
+.option input{margin-top:4px;accent-color:var(--primary);transform:scale(1.15)}
+.option.correct{border-color:#86efac;background:#f0fdf4;color:#166534}
+.option.wrong{border-color:#fda29b;background:#fff1f0;color:#b42318}
+.explanation{display:none;margin-top:13px;border-radius:12px;padding:11px 13px;font-size:14px;font-weight:700}
+.explanation.show{display:block}
+.explanation.good{background:#ecfdf3;color:#067647}
+.explanation.bad{background:#fef3f2;color:#b42318}
+.result{display:none;background:#fff;border:1px solid var(--border);border-radius:24px;padding:26px;margin-bottom:20px;box-shadow:var(--shadow)}
+.result.show{display:block}
+.score-circle{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;margin:0 auto 14px;background:conic-gradient(var(--primary) var(--pct),#eaecf0 0);position:relative}
+.score-circle:after{content:"";position:absolute;width:118px;height:118px;background:#fff;border-radius:50%}
+.score-circle strong{position:relative;z-index:2;font-size:28px;color:var(--primary)}
+.result h3,.result p{text-align:center}
+footer{background:#111827;color:#d1d5db;text-align:center;padding:28px 15px;margin-top:25px}
+footer strong{color:white}
+.to-top{position:fixed;left:22px;bottom:22px;width:46px;height:46px;border:0;border-radius:15px;background:var(--primary);color:#fff;font-size:20px;cursor:pointer;box-shadow:0 12px 30px rgba(67,56,202,.3)}
+@media(max-width:900px){.shell{grid-template-columns:1fr}.sidebar{position:static}.links{display:none}}
+@media(max-width:600px){.hero-card{padding:25px 20px;border-radius:22px}.stats{grid-template-columns:1fr}.question{padding:17px}.qtop{flex-wrap:wrap}.type{margin-right:50px}}
+</style>
+</head>
+<body>
+<header>
+  <nav class="nav">
+    <div class="brand"><span class="brand-badge">HCI</span><span>Interactive Learning</span></div>
+    <div class="links">
+      <a href="index.html">Home</a>
+      <a class="active" href="hci_chapter1_quiz.html">Chapter 1</a>
+      <a href="hci_chapter2_quiz.html">Chapter 2</a>
+      <a href="hci_chapter3_quiz.html">Chapter 3</a>
+      <a href="hci_chapter4_quiz.html">Chapter 4</a>
+      <a href="hci_chapter5_quiz.html">Chapter 5</a>
+      <a href="hci_chapter6_quiz.html">Chapter 6</a>
+    </div>
+  </nav>
+</header>
+
+<section class="hero">
+ <div class="hero-card">
+   <span class="eyebrow">Human Computer Interaction • Chapter 1</span>
+   <h1>اختبار أساسيات التصميم التفاعلي</h1>
+   <p>اختبار شامل ودقيق يغطي مفاهيم HCI، نماذج التصميم، مبادئ واجهات المستخدم، قابلية الاستخدام وتجربة المستخدم.</p>
+   <div class="stats">
+     <div class="stat"><strong>90</strong><span>سؤالاً</span></div>
+     <div class="stat"><strong>60</strong><span>اختيار من متعدد</span></div>
+     <div class="stat"><strong>30</strong><span>صح أو خطأ</span></div>
+   </div>
+ </div>
+</section>
+
+<main class="shell">
+ <aside class="sidebar">
+   <div class="progress-title"><span>نسبة الإنجاز</span><span id="progressText">0%</span></div>
+   <div class="progress"><span id="progressBar"></span></div>
+   <button class="side-btn primary" onclick="submitQuiz()">تسليم الاختبار</button>
+   <button class="side-btn secondary" onclick="resetQuiz()">إعادة الاختبار</button>
+   <div class="side-note">اختر إجابة واحدة لكل سؤال. بعد التسليم ستظهر الإجابات الصحيحة والخاطئة والنتيجة النهائية.</div>
+ </aside>
+
+ <section>
+   <div id="result" class="result">
+     <div class="score-circle" id="scoreCircle"><strong id="scoreValue">0%</strong></div>
+     <h3 id="resultTitle"></h3>
+     <p id="resultDetails"></p>
+   </div>
+
+   <div class="quiz-head">
+     <h2>أسئلة الاختبار</h2>
+     <div class="filter">
+       <button class="active" data-filter="all">الكل</button>
+       <button data-filter="mcq">اختيار من متعدد</button>
+       <button data-filter="tf">صح أو خطأ</button>
+     </div>
+   </div>
+   <div id="quiz"></div>
+ </section>
+</main>
+
+<footer>تم التطوير من قبل <strong>Tech Blogger Team</strong></footer>
+<button class="to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="العودة للأعلى">↑</button>
+
+<script>
+const mcq = [{"q": "ما التعريف الأدق لمجال التفاعل بين الإنسان والحاسوب HCI؟", "o": ["فرع يهتم حصراً ببرمجة أنظمة التشغيل", "مجال يدرس طريقة تفاعل الإنسان مع الأنظمة الحاسوبية ويسعى إلى تحسينها", "تقنية مخصصة لتصميم قواعد البيانات", "فرع يختص بزيادة سرعة المعالج"], "a": 1}, {"q": "الهدف الأساسي من دراسة HCI هو:", "o": ["تقليل عدد مستخدمي النظام", "بناء أنظمة معقدة تحتاج إلى تدريب طويل", "فهم احتياجات المستخدم وتصميم أنظمة سهلة وفعّالة وممتعة", "استبدال المستخدم بالذكاء الاصطناعي"], "a": 2}, {"q": "أي مما يلي يُعد نتيجة مباشرة لتطبيق مبادئ HCI بصورة صحيحة؟", "o": ["زيادة الأخطاء المقصودة", "تحسين قابلية الاستخدام وتجربة المستخدم", "إلغاء الحاجة إلى التقييم", "التركيز على شكل النظام دون وظيفته"], "a": 1}, {"q": "أي عامل مما يلي عُدّ من العوامل البشرية المؤثرة في تصميم HCI؟", "o": ["سرعة الإنترنت فقط", "الذاكرة والإدراك والقدرات البشرية", "لغة البرمجة المستخدمة فقط", "نوع قاعدة البيانات"], "a": 1}, {"q": "العوامل البيئية المؤثرة في تصميم HCI تشمل:", "o": ["الإضاءة والضوضاء ودرجة الحرارة والرطوبة", "اللون والخط فقط", "نوع المعالج والذاكرة", "سياسة كلمات المرور فقط"], "a": 0}, {"q": "أي مما يلي يمثل عاملاً تنظيمياً في تصميم HCI؟", "o": ["حجم الشاشة", "طبيعة العمل والجدول الزمني وسياسات الشركة", "درجة حرارة الغرفة فقط", "لون الأزرار"], "a": 1}, {"q": "واجهة المستخدم تُعد عاملاً مؤثراً لأنها ترتبط بـ:", "o": ["تنظيم الشاشات والأزرار والقوائم والإرشادات", "زيادة حجم الملفات", "تقليل عدد الوظائف المتاحة دائماً", "إلغاء التغذية الراجعة"], "a": 0}, {"q": "الخطوة الأولى في مراحل تصميم HCI وفق الملف هي:", "o": ["تقييم الواجهة النهائية", "فهم احتياجات المستخدم والمهام التي ينبغي تنفيذها", "بناء النموذج النهائي مباشرة", "اختيار الألوان قبل تحديد الوظائف"], "a": 1}, {"q": "بعد فهم احتياجات المستخدم، تأتي خطوة:", "o": ["دراسة البيئة التي يتفاعل فيها المستخدم مع الحاسوب", "إلغاء النماذج الأولية", "إطلاق المنتج فوراً", "إخفاء الوظائف غير المفهومة"], "a": 0}, {"q": "ما الغرض من بناء النماذج الأولية Prototype؟", "o": ["منع المستخدم من المشاركة", "اختبار أفكار التصميم قبل اعتماد الحل النهائي", "استبدال مرحلة التحليل كلياً", "زيادة التعقيد البصري"], "a": 1}, {"q": "التصميم التفاعلي يشير إلى:", "o": ["تصميم شكل الحاسوب الخارجي فقط", "التفاعل الذي يحدث بين المستخدم والنظام عبر وسائل إدخال وإخراج مختلفة", "تصميم الشبكات دون واجهات", "كتابة الشيفرة الخلفية فقط"], "a": 1}, {"q": "أي مما يلي مثال على وسيلة تفاعل في التصميم التفاعلي؟", "o": ["لوحة المفاتيح والفأرة والشاشة اللمسية والأوامر الصوتية", "المعالج وحده", "نظام الملفات فقط", "الذاكرة المخبأة فقط"], "a": 0}, {"q": "الهدف من التصميم التفاعلي هو جعل التفاعلات:", "o": ["غامضة وبطيئة", "مفهومة وفعالة للمستخدم", "معتمدة على الحفظ فقط", "متغيرة بلا سبب"], "a": 1}, {"q": "أي نموذج يركز على مراحل التفاعل بين المستخدم والحاسوب مثل التنويه والملاحظات والتفكير والفهم والمشاعر؟", "o": ["GOMS Model", "Nielsen's Heuristics", "Mayer Model", "Waterfall Model"], "a": 2}, {"q": "نموذج GOMS يحلل المهام من خلال:", "o": ["الألوان والخطوط فقط", "Goals وOperators وMethods وSelection rules", "المشاعر فقط", "المعالج والذاكرة"], "a": 1}, {"q": "في نموذج GOMS، المقصود بـ Goals هو:", "o": ["القواعد التي تمنع تنفيذ المهمة", "الهدف أو المهمة التي يريد المستخدم إنجازها", "الألوان المستخدمة", "نوع الجهاز"], "a": 1}, {"q": "في نموذج GOMS، Operators تعني:", "o": ["العمليات الأساسية التي يقوم بها المستخدم لإنجاز المهمة", "طرق اختيار الألوان", "الأهداف بعيدة المدى للنظام", "قواعد حماية البيانات"], "a": 0}, {"q": "في نموذج GOMS، Methods هي:", "o": ["المشاعر الناتجة عن الاستخدام", "الطرق المتبعة لتنفيذ المهمة", "الأجهزة المستخدمة فقط", "مبادئ نيلسون"], "a": 1}, {"q": "في نموذج GOMS، Selection rules تشير إلى:", "o": ["قواعد اختيار الطريقة المناسبة لتنفيذ المهمة", "اختيار لون الخلفية", "اختيار المستخدمين", "قواعد تشفير البيانات"], "a": 0}, {"q": "نموذج Nielsen's Heuristics هو:", "o": ["مجموعة مبادئ توجيهية لتقييم وتحسين قابلية استخدام الواجهات", "نموذج لقياس سرعة المعالج", "طريقة لتصميم قواعد البيانات", "لغة برمجة للواجهات"], "a": 0}, {"q": "أي مبدأ يعني إزالة التعقيد والعناصر الزائدة والتركيز على العناصر الأساسية؟", "o": ["Consistency", "Simplicity", "Contrast", "Responsiveness"], "a": 1}, {"q": "في مثال واجهة حجز الشقة، التصميم الأفضل هو الذي:", "o": ["يعرض كل التفاصيل دفعة واحدة", "يعرض المعلومات الأساسية بوضوح ويقلل التشتيت", "يستخدم عدداً أكبر من الألوان", "يخفي السعر"], "a": 1}, {"q": "وجود أزرار متشابهة شكلاً ووظائفها مختلفة في المصعد يعد مثالاً على:", "o": ["تصميم جيد بسبب التناسق", "تصميم سيئ يسبب ضغط الزر الخطأ", "تغذية راجعة ممتازة", "استخدام صحيح للفراغ السلبي"], "a": 1}, {"q": "زيادة عدد الخطوات اللازمة لتنفيذ مهمة بسيطة تُعد:", "o": ["تحسيناً في سهولة الاستخدام", "تصميماً سيئاً لأنه يزيد الجهد والزمن", "تطبيقاً لمبدأ البساطة", "نوعاً من التناسق الخارجي"], "a": 1}, {"q": "مبدأ Consistency يهدف إلى:", "o": ["تغيير أماكن العناصر باستمرار", "تنظيم المحتوى والعناصر بنمط منطقي ومتوقع", "إلغاء الهوية البصرية", "زيادة المفاجآت للمستخدم"], "a": 1}, {"q": "مبدأ Clarity يتطلب:", "o": ["استخدام مصطلحات ورموز واضحة تعبّر عن الوظائف", "استخدام رموز غامضة لتقليل النصوص", "إخفاء أسماء الأوامر", "تغيير معنى الأيقونة بين الصفحات"], "a": 0}, {"q": "التغذية الراجعة Feedback تعني:", "o": ["ترك المستخدم دون معرفة نتيجة الفعل", "إبلاغ المستخدم بأن النظام استقبل الفعل أو نفذه", "منع الرسائل التنبيهية", "إلغاء المؤثرات البصرية والصوتية"], "a": 1}, {"q": "أي مما يلي يُعد شكلاً صحيحاً للتغذية الراجعة؟", "o": ["صوت أو اهتزاز أو تغيير لون أو إبراز العنصر", "إخفاء المؤشر بعد الضغط", "عدم ظهور أي تغيير", "زيادة زمن الاستجابة"], "a": 0}, {"q": "Consistency in Style تعني:", "o": ["توحيد الألوان والأنماط والعناصر البصرية بما يحافظ على الهوية", "استخدام تصميم مختلف في كل شاشة", "منع استخدام العلامة التجارية", "تغيير الخط بعد كل إجراء"], "a": 0}, {"q": "Ease of Navigation تعني:", "o": ["زيادة عدد القوائم الفرعية", "تمكين المستخدم من الانتقال بسهولة بين الصفحات والأقسام", "إخفاء روابط العودة", "منع المستخدم من معرفة موقعه"], "a": 1}, {"q": "مبدأ Contrast يُستخدم أساساً من أجل:", "o": ["تقليل وضوح النص", "تحسين القراءة وتمييز العناصر المهمة", "جعل جميع العناصر متشابهة", "إلغاء التسلسل البصري"], "a": 1}, {"q": "Negative Space هو:", "o": ["مساحة فارغة غير مفيدة يجب ملؤها دائماً", "فراغ يُستخدم لتنظيم العناصر وتحسين القراءة والتفاعل", "لون خلفية داكن فقط", "مسافة بين الحروف حصراً"], "a": 1}, {"q": "Help and Support يعني:", "o": ["توفير مساعدة وإرشاد للمستخدم عند الحاجة", "إجبار المستخدم على اكتشاف كل شيء بنفسه", "حذف رسائل الخطأ", "منع الوصول إلى الدعم"], "a": 0}, {"q": "Visual Appeal يهدف إلى:", "o": ["جعل الواجهة جذابة بصرياً ومريحة مع الحفاظ على الوظيفة", "زيادة الزخارف دون اعتبار للاستخدام", "استبدال المحتوى بالصور", "إلغاء الاتساق"], "a": 0}, {"q": "Usability تعني أن الواجهة:", "o": ["تكون جميلة فقط", "تكون سهلة الاستخدام وتتيح إنجاز المهام بوضوح وكفاءة", "تحتوي وظائف كثيرة مهما كانت معقدة", "تحتاج تدريباً طويلاً"], "a": 1}, {"q": "أي مما يلي يعبّر عن تجربة متسقة بين الأجهزة؟", "o": ["تغيير طريقة تنفيذ المهمة جذرياً من الهاتف للحاسوب", "الحفاظ على منطق الاستخدام والهوية عبر الهاتف والحاسوب واللوحي", "إلغاء الاختصارات على كل الأجهزة", "استخدام أسماء مختلفة للوظيفة نفسها"], "a": 1}, {"q": "التناسق الداخلي Internal Consistency يشمل:", "o": ["التوافق بين منتجات شركات مختلفة فقط", "تنسيق الألوان والشعار واللغة داخل المنتج نفسه", "تشابه لوحات المفاتيح بين الأجهزة", "توحيد الاختصارات في السوق"], "a": 1}, {"q": "التناسق الخارجي External Consistency يشير إلى:", "o": ["تناسق العناصر داخل شاشة واحدة فقط", "التوافق مع أنماط ومعايير مألوفة عبر منتجات أو مصادر متعددة", "استخدام لون واحد في النظام", "تكرار الشعار داخل الصفحة"], "a": 1}, {"q": "استجابة الواجهة Responsiveness تعني:", "o": ["تجاهل أوامر المستخدم مؤقتاً", "أن تكون الواجهة قادرة على الاستجابة بسرعة ووضوح لتفاعلات المستخدم", "تصميم موقع يعمل على الهاتف فقط", "تكبير الخط تلقائياً"], "a": 1}, {"q": "Motion Design الجيد ينبغي أن:", "o": ["يضيف حركة عشوائية مستمرة", "يستخدم الحركة والانتقالات السلسة لدعم الفهم وجذب الانتباه دون إزعاج", "يمنع المستخدم من التحكم", "يستبدل كل النصوص بالرسوم"], "a": 1}, {"q": "تحسين Touch Interaction يتطلب:", "o": ["أهداف لمس صغيرة ومتقاربة", "عناصر قابلة للمس مناسبة الحجم وسهلة الوصول", "الاعتماد على الفأرة فقط", "إخفاء الاستجابة بعد اللمس"], "a": 1}, {"q": "Personalized User Experience تعتمد على:", "o": ["إظهار المحتوى نفسه للجميع دائماً", "استخدام بيانات المستخدم وتفضيلاته لتقديم تجربة مناسبة", "حذف إعدادات المستخدم", "تغيير الواجهة عشوائياً"], "a": 1}, {"q": "لماذا يُنصح بتجنب رسائل التأكيد المتكررة؟", "o": ["لأنها قد تزعج المستخدم وتزيد الخطوات غير الضرورية", "لأنها تحسن الكفاءة دائماً", "لأنها تمنع الأخطاء كلياً", "لأنها تزيد التخصيص"], "a": 0}, {"q": "في المثال الخاص بمساعد IKEA، اختلاف تصميم الشخصية بين البلدان يرتبط بـ:", "o": ["اختلاف سرعة الإنترنت", "اختلاف الثقافة والسياق وتوقعات المستخدمين", "اختلاف نظام الملفات", "اختلاف حجم قاعدة البيانات"], "a": 1}, {"q": "نجاح تجربة iPod لم يرتبط بالوظيفة فقط، بل أيضاً بـ:", "o": ["العلامة التجارية والمتعة والبساطة والهوية الجذابة", "زيادة عدد الأزرار", "تعقيد الوصول للموسيقى", "غياب الاتساق"], "a": 0}, {"q": "أي مما يلي من أهداف Usability؟", "o": ["Effective to use", "Hard to remember", "Unsafe to use", "Difficult to learn"], "a": 0}, {"q": "Efficient to use تعني:", "o": ["أن ينجز المستخدم مهمته بكفاءة ووقت وجهد مناسبين", "أن ينجز المهمة مهما طال الزمن", "أن تكون الواجهة جميلة فقط", "أن تمنع الاختصارات"], "a": 0}, {"q": "Safe to use تعني:", "o": ["منع أي تفاعل جديد", "تقليل الأخطاء أو الأضرار وتمكين الاستخدام الآمن", "زيادة رسائل التأكيد في كل خطوة", "إخفاء التحذيرات"], "a": 1}, {"q": "Have good utility تعني أن المنتج:", "o": ["يحتوي الوظائف التي يحتاجها المستخدم فعلاً", "يحتوي أكبر عدد ممكن من الوظائف", "يستخدم ألواناً كثيرة", "يعمل دون مستخدم"], "a": 0}, {"q": "Easy to learn تعني:", "o": ["إمكانية تعلم استخدام المنتج بسهولة", "الحاجة إلى دورة تدريبية طويلة", "الاعتماد على الحفظ فقط", "تغيير القواعد في كل جلسة"], "a": 0}, {"q": "Easy to remember تعني:", "o": ["سهولة تذكّر طريقة الاستخدام بعد الانقطاع", "إجبار المستخدم على البدء من الصفر", "عدم استخدام الأنماط المألوفة", "حذف الإرشادات"], "a": 0}, {"q": "أي عبارة تميز User Experience عن Usability بصورة أدق؟", "o": ["UX تركز فقط على السرعة، وUsability على المشاعر", "UX تشمل شعور المستخدم وانطباعه الكامل، بينما Usability تركز على سهولة وكفاءة الاستخدام", "المصطلحان متطابقان تماماً", "Usability أشمل من UX دائماً"], "a": 1}, {"q": "أي هدف من أهداف تجربة المستخدم يرتبط بالشعور بالمتعة والرضا؟", "o": ["هدف جمالي وانفعالي", "هدف خاص بسرعة المعالج", "هدف متعلق ببنية قاعدة البيانات", "هدف خاص بالتشفير"], "a": 0}, {"q": "التصميم الذي يقدّم أزراراً متطابقة الشكل لكن بمعانٍ مختلفة يخرق أساساً مبدأ:", "o": ["Clarity وConsistency", "Negative Space فقط", "Personalization فقط", "Utility فقط"], "a": 0}, {"q": "عندما يظهر زر الإجراء الأساسي بلون أوضح من الأزرار الثانوية، فهذا تطبيق لمبدأ:", "o": ["Contrast", "External Consistency", "GOMS", "Avoid Confirmation"], "a": 0}, {"q": "عندما تُجمع العناصر المرتبطة معاً وتُفصل عن غيرها بمساحات مناسبة، فهذا يدعم:", "o": ["Negative Space والتنظيم البصري", "زيادة التعقيد", "إخفاء التسلسل", "إلغاء الوضوح"], "a": 0}, {"q": "أي موقف يعبّر عن Feedback غير كافٍ؟", "o": ["يتغير لون الزر بعد الضغط", "تظهر رسالة نجاح بعد الحفظ", "يضغط المستخدم ولا يلاحظ أي استجابة", "يهتز الهاتف عند تنفيذ الإجراء"], "a": 2}, {"q": "أي تصميم أقرب إلى مبدأ Simplicity؟", "o": ["واجهة تعرض الوظائف الأساسية أولاً وتكشف التفاصيل عند الحاجة", "واجهة تعرض كل الإعدادات المتقدمة في الصفحة الرئيسية", "واجهة تستخدم عشرات الألوان", "واجهة تغيّر مواقع الأزرار باستمرار"], "a": 0}, {"q": "أدق علاقة بين Clarity وConsistency هي:", "o": ["الوضوح يجعل الوظيفة مفهومة، والاتساق يجعل السلوك متوقعاً", "هما مبدأ واحد لا فرق بينهما", "الاتساق يتعلق بالصوت فقط", "الوضوح يتعلق بالألوان فقط"], "a": 0}, {"q": "في تصميم متعدد المنصات، الأفضل هو:", "o": ["نسخ الواجهة حرفياً مهما اختلف الجهاز", "الحفاظ على الهوية والمنطق مع تكييف التفاصيل لقدرات كل جهاز", "تغيير أسماء الوظائف بين الأجهزة", "إلغاء التفاعل اللمسي على الهاتف"], "a": 1}];
+const tf = [{"q": "HCI يدرس التفاعل بين الإنسان والأنظمة الحاسوبية بهدف تحسين هذا التفاعل.", "a": true}, {"q": "الهدف من HCI هو زيادة تعقيد النظام حتى يصبح أكثر احترافية.", "a": false}, {"q": "العوامل البيئية مثل الإضاءة والضوضاء قد تؤثر في تصميم واجهة المستخدم.", "a": true}, {"q": "لا علاقة لقدرات المستخدم وخبرته السابقة بتصميم HCI.", "a": false}, {"q": "تبدأ عملية التصميم بفهم المستخدم والمهام التي يريد تنفيذها.", "a": true}, {"q": "يجب بناء الحل النهائي قبل تحليل احتياجات المستخدم.", "a": false}, {"q": "النماذج الأولية تساعد على اختبار الأفكار وتحسينها قبل اعتماد التصميم النهائي.", "a": true}, {"q": "التصميم التفاعلي يقتصر على استخدام الفأرة ولوحة المفاتيح فقط.", "a": false}, {"q": "نموذج GOMS يتضمن الأهداف والعمليات والطرق وقواعد الاختيار.", "a": true}, {"q": "Nielsen's Heuristics نموذج لقياس مواصفات العتاد الحاسوبي.", "a": false}, {"q": "مبدأ البساطة يعني حذف كل الوظائف من الواجهة.", "a": false}, {"q": "الواجهة البسيطة تركز على العناصر الأساسية وتقلل العناصر غير الضرورية.", "a": true}, {"q": "التناسق يعني أن تختلف وظيفة الرمز نفسه من شاشة إلى أخرى.", "a": false}, {"q": "الوضوح يتطلب استخدام عبارات وأيقونات يمكن للمستخدم فهم معناها.", "a": true}, {"q": "عدم ظهور أي استجابة بعد ضغط المستخدم على زر يُعد تغذية راجعة جيدة.", "a": false}, {"q": "يمكن أن تكون التغذية الراجعة صوتاً أو اهتزازاً أو تغييراً بصرياً.", "a": true}, {"q": "التناسق الداخلي يشير إلى تنسيق عناصر المنتج نفسه مثل اللون واللغة والشعار.", "a": true}, {"q": "التناسق الخارجي يعني التناسق داخل الصفحة نفسها فقط.", "a": false}, {"q": "التباين الجيد يساعد على القراءة وتمييز العناصر المهمة.", "a": true}, {"q": "الفراغ السلبي مساحة ضائعة يجب ملؤها بجميع الحالات.", "a": false}, {"q": "سهولة التنقل تعني أن يعرف المستخدم كيف ينتقل بين الأقسام ويعود منها.", "a": true}, {"q": "الدعم والمساعدة غير ضروريين عندما يكون التطبيق معقداً.", "a": false}, {"q": "الجاذبية البصرية وحدها تكفي للحكم بأن الواجهة قابلة للاستخدام.", "a": false}, {"q": "Responsiveness تعني استجابة النظام لتفاعل المستخدم بسرعة ووضوح.", "a": true}, {"q": "الحركة الجيدة في الواجهة يجب أن تدعم الفهم لا أن تكون للزينة فقط.", "a": true}, {"q": "تجربة المستخدم الشخصية يمكن أن تعتمد على بيانات المستخدم وتفضيلاته.", "a": true}, {"q": "رسائل التأكيد المتكررة في كل إجراء تحسن التجربة دائماً.", "a": false}, {"q": "Usability تركز على سهولة وفعالية وكفاءة استخدام المنتج.", "a": true}, {"q": "User Experience تقتصر على سهولة تنفيذ المهمة ولا تشمل مشاعر المستخدم.", "a": false}, {"q": "قد يكون المنتج سهل الاستخدام، ومع ذلك لا يقدم تجربة مستخدم ممتعة أو مرغوبة.", "a": true}];
+const quiz = document.getElementById('quiz');
+
+function render() {
+  quiz.innerHTML = '';
+  mcq.forEach((item,i) => {
+    const el = document.createElement('article');
+    el.className='question'; el.dataset.type='mcq';
+    el.innerHTML = `<div class="qtop"><span class="num">${i+1}</span><div class="qtext">${item.q}</div><span class="type">اختيار من متعدد</span></div>
+      <div class="options">${item.o.map((o,j)=>`<label class="option"><input type="radio" name="mcq${i}" value="${j}"><span>${o}</span></label>`).join('')}</div>
+      <div class="explanation" id="exp-mcq-${i}"></div>`;
+    quiz.appendChild(el);
+  });
+  tf.forEach((item,i) => {
+    const n=mcq.length+i+1;
+    const el=document.createElement('article');
+    el.className='question'; el.dataset.type='tf';
+    el.innerHTML=`<div class="qtop"><span class="num">${n}</span><div class="qtext">${item.q}</div><span class="type">صح أو خطأ</span></div>
+      <div class="options">
+      <label class="option"><input type="radio" name="tf${i}" value="true"><span>صح</span></label>
+      <label class="option"><input type="radio" name="tf${i}" value="false"><span>خطأ</span></label>
+      </div><div class="explanation" id="exp-tf-${i}"></div>`;
+    quiz.appendChild(el);
+  });
+  document.querySelectorAll('input').forEach(x=>x.addEventListener('change',updateProgress));
+}
+function updateProgress(){
+ const answered=document.querySelectorAll('input:checked').length;
+ const pct=Math.round(answered/(mcq.length+tf.length)*100);
+ document.getElementById('progressBar').style.width=pct+'%';
+ document.getElementById('progressText').textContent=pct+'%';
+}
+function submitQuiz(){
+ let score=0, answered=0;
+ mcq.forEach((item,i)=>{
+   const chosen=document.querySelector(`input[name="mcq${i}"]:checked`);
+   const labels=[...document.querySelectorAll(`input[name="mcq${i}"]`)].map(x=>x.closest('.option'));
+   labels.forEach((l,j)=>{l.classList.remove('correct','wrong'); if(j===item.a) l.classList.add('correct')});
+   const exp=document.getElementById(`exp-mcq-${i}`);
+   if(chosen){answered++; if(+chosen.value===item.a){score++;exp.className='explanation show good';exp.textContent='إجابة صحيحة';}else{chosen.closest('.option').classList.add('wrong');exp.className='explanation show bad';exp.textContent='الإجابة الصحيحة: '+item.o[item.a];}}
+   else{exp.className='explanation show bad';exp.textContent='لم تتم الإجابة — الإجابة الصحيحة: '+item.o[item.a];}
+ });
+ tf.forEach((item,i)=>{
+   const chosen=document.querySelector(`input[name="tf${i}"]:checked`);
+   const labels=[...document.querySelectorAll(`input[name="tf${i}"]`)].map(x=>x.closest('.option'));
+   labels.forEach((l,j)=>{l.classList.remove('correct','wrong'); const val=j===0; if(val===item.a)l.classList.add('correct')});
+   const exp=document.getElementById(`exp-tf-${i}`);
+   if(chosen){answered++; const val=chosen.value==='true'; if(val===item.a){score++;exp.className='explanation show good';exp.textContent='إجابة صحيحة';}else{chosen.closest('.option').classList.add('wrong');exp.className='explanation show bad';exp.textContent='الإجابة الصحيحة: '+(item.a?'صح':'خطأ');}}
+   else{exp.className='explanation show bad';exp.textContent='لم تتم الإجابة — الإجابة الصحيحة: '+(item.a?'صح':'خطأ');}
+ });
+ const total=mcq.length+tf.length,pct=Math.round(score/total*100);
+ const result=document.getElementById('result');result.classList.add('show');
+ document.getElementById('scoreValue').textContent=pct+'%';
+ document.getElementById('scoreCircle').style.setProperty('--pct',pct+'%');
+ document.getElementById('resultTitle').textContent=pct>=85?'ممتاز جداً!':pct>=70?'نتيجة جيدة':pct>=50?'تحتاج إلى مراجعة إضافية':'راجع الفصل بعناية';
+ document.getElementById('resultDetails').textContent=`أجبت عن ${answered} من ${total}، وحصلت على ${score} إجابة صحيحة.`;
+ window.scrollTo({top:document.querySelector('.shell').offsetTop-85,behavior:'smooth'});
+}
+function resetQuiz(){
+ document.querySelectorAll('input').forEach(x=>{x.checked=false;x.disabled=false});
+ document.querySelectorAll('.option').forEach(x=>x.classList.remove('correct','wrong'));
+ document.querySelectorAll('.explanation').forEach(x=>{x.className='explanation';x.textContent=''});
+ document.getElementById('result').classList.remove('show');updateProgress();window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('.filter button').forEach(btn=>btn.addEventListener('click',()=>{
+ document.querySelectorAll('.filter button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
+ const f=btn.dataset.filter;document.querySelectorAll('.question').forEach(q=>q.style.display=(f==='all'||q.dataset.type===f)?'block':'none');
+}));
+render();
+</script>
+</body>
+</html>

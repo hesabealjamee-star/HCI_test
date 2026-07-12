@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HCI Chapter 3 Interactive Quiz</title>
+<style>
+:root {
+  --primary:#4338ca; --primary2:#7c3aed; --accent:#06b6d4;
+  --bg:#f5f7ff; --card:#ffffff; --text:#182033; --muted:#667085;
+  --success:#138a56; --danger:#d92d20; --border:#e5e7eb;
+  --shadow:0 18px 55px rgba(67,56,202,.12);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:
+radial-gradient(circle at 10% 0%,rgba(124,58,237,.10),transparent 28%),
+radial-gradient(circle at 90% 6%,rgba(6,182,212,.10),transparent 30%),var(--bg);color:var(--text)}
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(16px);border-bottom:1px solid rgba(229,231,235,.85)}
+.nav{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:14px 22px;gap:20px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:900;color:var(--primary);white-space:nowrap}
+.brand-badge{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--primary),var(--primary2));color:#fff;display:grid;place-items:center;box-shadow:0 10px 25px rgba(67,56,202,.28)}
+.links{display:flex;gap:6px;align-items:center;direction:ltr;flex-wrap:wrap}
+.links a{text-decoration:none;color:#475467;padding:9px 12px;border-radius:10px;font-size:14px;font-weight:700}
+.links a:hover,.links a.active{background:#eef2ff;color:var(--primary)}
+.hero{max-width:1200px;margin:34px auto 20px;padding:0 22px}
+.hero-card{background:linear-gradient(135deg,#312e81 0%,#5b21b6 55%,#0e7490 120%);border-radius:28px;color:white;padding:34px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero-card:before,.hero-card:after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.08)}
+.hero-card:before{width:260px;height:260px;left:-70px;top:-110px}
+.hero-card:after{width:180px;height:180px;right:-35px;bottom:-90px}
+.eyebrow{display:inline-flex;background:rgba(255,255,255,.14);padding:8px 13px;border-radius:999px;font-weight:800;font-size:13px}
+h1{font-size:clamp(28px,5vw,48px);margin:15px 0 10px;line-height:1.25}
+.hero p{max-width:760px;line-height:1.9;margin:0;color:#e8e7ff}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:25px;max-width:650px}
+.stat{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:14px;text-align:center}
+.stat strong{font-size:24px;display:block}
+.shell{max-width:1200px;margin:0 auto;padding:0 22px 50px;display:grid;grid-template-columns:270px 1fr;gap:24px;align-items:start}
+.sidebar{position:sticky;top:92px;background:var(--card);border:1px solid var(--border);border-radius:22px;padding:18px;box-shadow:0 12px 35px rgba(16,24,40,.06)}
+.progress-title{display:flex;justify-content:space-between;font-weight:800;margin-bottom:10px}
+.progress{height:11px;background:#eef2f6;border-radius:999px;overflow:hidden}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--primary2),var(--accent));transition:.3s}
+.side-btn{width:100%;border:0;border-radius:13px;padding:12px 14px;margin-top:10px;font-weight:800;cursor:pointer}
+.primary{color:white;background:linear-gradient(135deg,var(--primary),var(--primary2))}
+.secondary{background:#f2f4f7;color:#344054}
+.side-note{font-size:13px;line-height:1.7;color:var(--muted);margin-top:14px}
+.quiz-head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:10px 0 16px}
+.quiz-head h2{margin:0;font-size:24px}
+.filter{display:flex;gap:8px;flex-wrap:wrap}
+.filter button{border:1px solid var(--border);background:#fff;padding:9px 13px;border-radius:999px;cursor:pointer;font-weight:800;color:#475467}
+.filter button.active{background:#eef2ff;color:var(--primary);border-color:#c7d2fe}
+.question{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:22px;margin-bottom:16px;box-shadow:0 8px 26px rgba(16,24,40,.045);transition:.2s}
+.question:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(16,24,40,.075)}
+.qtop{display:flex;gap:12px;align-items:flex-start}
+.num{min-width:38px;height:38px;border-radius:12px;background:#eef2ff;color:var(--primary);display:grid;place-items:center;font-weight:900}
+.qtext{font-weight:800;line-height:1.8;font-size:17px}
+.type{margin-right:auto;white-space:nowrap;font-size:12px;font-weight:900;padding:6px 9px;border-radius:999px;background:#ecfeff;color:#0e7490}
+.options{display:grid;gap:10px;margin-top:17px}
+.option{display:flex;gap:11px;align-items:flex-start;border:1px solid var(--border);border-radius:14px;padding:13px 14px;cursor:pointer;transition:.2s;background:#fff}
+.option:hover{border-color:#a5b4fc;background:#fafaff}
+.option input{margin-top:4px;accent-color:var(--primary);transform:scale(1.15)}
+.option.correct{border-color:#86efac;background:#f0fdf4;color:#166534}
+.option.wrong{border-color:#fda29b;background:#fff1f0;color:#b42318}
+.explanation{display:none;margin-top:13px;border-radius:12px;padding:11px 13px;font-size:14px;font-weight:700}
+.explanation.show{display:block}
+.explanation.good{background:#ecfdf3;color:#067647}
+.explanation.bad{background:#fef3f2;color:#b42318}
+.result{display:none;background:#fff;border:1px solid var(--border);border-radius:24px;padding:26px;margin-bottom:20px;box-shadow:var(--shadow)}
+.result.show{display:block}
+.score-circle{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;margin:0 auto 14px;background:conic-gradient(var(--primary) var(--pct),#eaecf0 0);position:relative}
+.score-circle:after{content:"";position:absolute;width:118px;height:118px;background:#fff;border-radius:50%}
+.score-circle strong{position:relative;z-index:2;font-size:28px;color:var(--primary)}
+.result h3,.result p{text-align:center}
+footer{background:#111827;color:#d1d5db;text-align:center;padding:28px 15px;margin-top:25px}
+footer strong{color:white}
+.to-top{position:fixed;left:22px;bottom:22px;width:46px;height:46px;border:0;border-radius:15px;background:var(--primary);color:#fff;font-size:20px;cursor:pointer;box-shadow:0 12px 30px rgba(67,56,202,.3)}
+@media(max-width:900px){.shell{grid-template-columns:1fr}.sidebar{position:static}.links{display:none}}
+@media(max-width:600px){.hero-card{padding:25px 20px;border-radius:22px}.stats{grid-template-columns:1fr}.question{padding:17px}.qtop{flex-wrap:wrap}.type{margin-right:50px}}
+</style>
+</head>
+<body>
+<header>
+  <nav class="nav">
+    <div class="brand"><span class="brand-badge">HCI</span><span>Interactive Learning</span></div>
+    <div class="links">
+      <a href="index.html">Home</a>
+      <a href="hci_chapter1_quiz.html">Chapter 1</a>
+      <a href="hci_chapter2_quiz.html">Chapter 2</a>
+      <a class="active" href="hci_chapter3_quiz.html">Chapter 3</a>
+      <a href="hci_chapter4_quiz.html">Chapter 4</a>
+      <a href="hci_chapter5_quiz.html">Chapter 5</a>
+      <a href="hci_chapter6_quiz.html">Chapter 6</a>
+    </div>
+  </nav>
+</header>
+
+<section class="hero">
+ <div class="hero-card">
+   <span class="eyebrow">Human Computer Interaction • Chapter 3</span>
+   <h1>اختبار Persona وWireframe وUser Flow</h1>
+   <p>اختبار شامل ودقيق يغطي بناء الشخصية Persona، المخطط الشبكي Wireframe، وإرشادات ومسارات User Flow.</p>
+   <div class="stats">
+     <div class="stat"><strong>90</strong><span>سؤالاً</span></div>
+     <div class="stat"><strong>60</strong><span>اختيار من متعدد</span></div>
+     <div class="stat"><strong>30</strong><span>صح أو خطأ</span></div>
+   </div>
+ </div>
+</section>
+
+<main class="shell">
+ <aside class="sidebar">
+   <div class="progress-title"><span>نسبة الإنجاز</span><span id="progressText">0%</span></div>
+   <div class="progress"><span id="progressBar"></span></div>
+   <button class="side-btn primary" onclick="submitQuiz()">تسليم الاختبار</button>
+   <button class="side-btn secondary" onclick="resetQuiz()">إعادة الاختبار</button>
+   <div class="side-note">اختر إجابة واحدة لكل سؤال. بعد التسليم ستظهر الإجابات الصحيحة والخاطئة والنتيجة النهائية.</div>
+ </aside>
+
+ <section>
+   <div id="result" class="result">
+     <div class="score-circle" id="scoreCircle"><strong id="scoreValue">0%</strong></div>
+     <h3 id="resultTitle"></h3>
+     <p id="resultDetails"></p>
+   </div>
+
+   <div class="quiz-head">
+     <h2>أسئلة الاختبار</h2>
+     <div class="filter">
+       <button class="active" data-filter="all">الكل</button>
+       <button data-filter="mcq">اختيار من متعدد</button>
+       <button data-filter="tf">صح أو خطأ</button>
+     </div>
+   </div>
+   <div id="quiz"></div>
+ </section>
+</main>
+
+<footer>تم التطوير من قبل <strong>Tech Blogger Team</strong></footer>
+<button class="to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="العودة للأعلى">↑</button>
+
+<script>
+const mcq = [{"q": "ما التعريف الأدق للشخصية Persona في التصميم التفاعلي؟", "o": ["صورة زخرفية تمثل المستخدم", "نموذج افتراضي يمثل فئة من المستخدمين الفعليين بخصائص واحتياجات وأهداف محددة", "قائمة بالوظائف البرمجية", "مخطط يوضح انتقال المستخدم بين الشاشات"], "a": 1}, {"q": "كيف يتم إنشاء Persona بصورة صحيحة؟", "o": ["بالاعتماد على تخمين المصمم فقط", "بجمع معلومات واقعية عن المستخدمين وتحليلها ثم بناء نموذج يمثل فئة منهم", "باختيار شخصية مشهورة", "بنسخ شخصية من تطبيق منافس"], "a": 1}, {"q": "أي نوع من المعلومات يدخل في بناء Persona؟", "o": ["العمر والجنس والتعليم والهوايات والاحتياجات والأهداف والتحديات", "ألوان الشعار فقط", "نوع قاعدة البيانات", "عدد صفحات التطبيق"], "a": 0}, {"q": "لماذا يجب أن تستند Persona إلى أبحاث السوق واستطلاعات الرأي؟", "o": ["لجعلها أكثر واقعية وتمثيلاً لسلوك المستخدمين الفعليين", "لزيادة عدد الصور فيها", "لإلغاء الحاجة إلى التحليل", "لتحويلها إلى Wireframe"], "a": 0}, {"q": "أي مما يلي لا يعد مصدراً مناسباً لبناء Persona؟", "o": ["أبحاث السوق", "استطلاعات الرأي", "مراقبة سلوك المستخدمين", "الحدس الشخصي غير المدعوم ببيانات"], "a": 3}, {"q": "الهدف الأساسي من Persona هو:", "o": ["فهم المستخدم المستهدف وتوجيه قرارات التصميم وفق احتياجاته", "اختبار سرعة الموقع", "تحديد ألوان الواجهة فقط", "توضيح البنية البرمجية"], "a": 0}, {"q": "في مثال Persona المعروض، أي عنصر يعبّر عن المعلومات الديموغرافية؟", "o": ["العمر والحالة الاجتماعية والتعليم", "التطبيقات المفضلة فقط", "ألوان الواجهة", "مسار التنقل"], "a": 0}, {"q": "أي عنصر في نموذج Persona يوضح ما تريد الشخصية تحقيقه؟", "o": ["الأهداف", "السمات", "الألوان", "الصور"], "a": 0}, {"q": "التحديات في Persona تعني:", "o": ["المشكلات والعوائق التي تواجه المستخدم", "مراحل تنفيذ الكود", "أسماء الأقسام", "المهام التي أنجزها المصمم"], "a": 0}, {"q": "تساعد السمات الشخصية في Persona على:", "o": ["فهم طبيعة وسلوك المستخدم واتجاهاته", "اختيار لغة البرمجة", "تحديد دقة الشاشة", "حساب تكلفة التطوير"], "a": 0}, {"q": "الـWireframe هو:", "o": ["نموذج بصري أولي منخفض التفاصيل يوضح بنية الصفحة وتوزيع عناصرها", "تصميم نهائي ملون وجاهز للنشر", "مخطط قاعدة بيانات", "شخصية افتراضية للمستخدم"], "a": 0}, {"q": "ما الذي يوضحه Wireframe أساساً؟", "o": ["مكان العناصر وترتيب المحتوى والهيكل العام للصفحة", "الشيفرة البرمجية التفصيلية", "الهوية البصرية النهائية", "خصائص الخادم"], "a": 0}, {"q": "أي وصف أدق لمستوى التفاصيل في Wireframe؟", "o": ["يركز على البنية والتنظيم أكثر من الألوان والصور النهائية", "يحتوي جميع الصور الحقيقية والأنيميشن", "يمثل المنتج النهائي تماماً", "يقتصر على كتابة اسم المشروع"], "a": 0}, {"q": "ما الغرض من إنشاء Wireframe قبل التصميم النهائي؟", "o": ["اختبار تنظيم الصفحة وتوزيع العناصر قبل استثمار الوقت في التفاصيل", "اختيار اسم التطبيق", "تحديد سرعة الإنترنت", "استبدال أبحاث المستخدم"], "a": 0}, {"q": "أي مما يلي يمثل عنصراً شائعاً في Wireframe؟", "o": ["مربعات وصور رمزية وخطوط تمثل النصوص", "صور نهائية عالية الدقة فقط", "شيفرة CSS", "بيانات المستخدم الحقيقية"], "a": 0}, {"q": "يُعد Wireframe مفيداً لأنه:", "o": ["يساعد الفريق على مناقشة البنية وإجراء تعديلات مبكرة", "يمنع أي تعديل لاحق", "يلغي الحاجة إلى التعاون", "يضمن نجاح المنتج دون اختبار"], "a": 0}, {"q": "ما أول إرشاد عند البدء بالمخطط الشبكي؟", "o": ["حدد الهدف الأساسي", "استخدم صوراً حقيقية", "أضف الألوان النهائية", "ابدأ بالبرمجة"], "a": 0}, {"q": "لماذا يجب تحديد الهدف الأساسي قبل رسم Wireframe؟", "o": ["حتى يكون لكل عنصر في التصميم وظيفة تخدم الهدف", "حتى نختار الصور النهائية", "لزيادة عدد الأقسام", "لإلغاء الحاجة إلى المستخدم"], "a": 0}, {"q": "الإرشاد الثاني عند تصميم Wireframe هو:", "o": ["حدد المستخدمين بدقة", "استخدم عناصر حقيقية", "ابدأ بالتفاصيل الدقيقة", "شارك عملك بعد الانتهاء فقط"], "a": 0}, {"q": "ما الفائدة من تحديد المستخدمين بدقة؟", "o": ["فهم المستهدفين واحتياجاتهم وتصميم ما يناسبهم", "تحديد لغة الخادم", "اختيار اسم المصمم", "زيادة عدد الصور"], "a": 0}, {"q": "في Wireframe، تحديد المستخدمين بدقة يساعد على معرفة:", "o": ["احتياجاتهم المتوقعة وطريقة استخدامهم للواجهة", "سرعة المعالج", "نوع قاعدة البيانات", "عدد المطورين"], "a": 0}, {"q": "الإرشاد الثالث عند إنشاء Wireframe هو:", "o": ["حدد كمية ونوع المحتوى", "استخدم الألوان النهائية", "ضع كل العناصر الحقيقية", "ابدأ بالتطوير مباشرة"], "a": 0}, {"q": "لماذا يجب تحديد كمية المحتوى؟", "o": ["لأن اختلاف كمية المحتوى يؤثر في توزيع المساحات والعناصر", "لأنه يحدد لغة البرمجة", "لأنه يلغي الحاجة إلى النصوص", "لأنه يحدد شخصية المستخدم"], "a": 0}, {"q": "عند وجود محتوى طويل، ينبغي للـWireframe أن:", "o": ["يخصص مساحة وتنظيماً مناسبين له", "يخفي المحتوى كلياً", "يستبدله بصورة واحدة", "يتجاهل طوله"], "a": 0}, {"q": "الإرشاد الرابع عند بدء Wireframe هو:", "o": ["ابدأ بالقلم والورقة", "ابدأ ببرنامج تصميم متقدم", "استخدم الصور النهائية", "اكتب الشيفرة أولاً"], "a": 0}, {"q": "لماذا ينصح بالبدء بالقلم والورقة؟", "o": ["لأنها طريقة سريعة ورخيصة لتجريب الأفكار والتعديل عليها", "لأنها تنتج التصميم النهائي", "لأنها تمنع الأخطاء", "لأنها تحل محل الاختبار"], "a": 0}, {"q": "ميزة الرسم الورقي المبكر هي:", "o": ["إتاحة تجربة أكثر من بديل قبل الالتزام بأداة رقمية", "زيادة دقة الصور", "تحويل الرسم إلى تطبيق تلقائياً", "الاستغناء عن الفريق"], "a": 0}, {"q": "الإرشاد الخامس في Wireframe هو:", "o": ["لا تستخدم عناصر حقيقية", "استخدم الصور النهائية", "أضف الحركة", "أدخل بيانات المستخدمين"], "a": 0}, {"q": "لماذا لا يُنصح باستخدام صور ونصوص حقيقية في Wireframe الأولي؟", "o": ["حتى يبقى التركيز على البنية والوظيفة لا على التفاصيل البصرية", "لأن الصور لا يمكن عرضها رقمياً", "لأن النصوص ممنوعة في التصميم", "لأنها تقلل حجم الملف فقط"], "a": 0}, {"q": "ما البديل عن الصور الحقيقية داخل Wireframe؟", "o": ["مربعات وعلامات رمزية مثل X", "صور عالية الجودة", "فيديوهات", "رسوم متحركة كاملة"], "a": 0}, {"q": "ما البديل عن النصوص الحقيقية في Wireframe؟", "o": ["خطوط أو كتل رمزية تمثل أماكن النص", "حذف مساحة النص", "إدخال نصوص نهائية كاملة", "استخدام لغة برمجة"], "a": 0}, {"q": "الإرشاد السادس عند العمل على Wireframe هو:", "o": ["شارك عملك", "احتفظ به لنفسك", "نفّذ التصميم النهائي مباشرة", "امنع التعليقات"], "a": 0}, {"q": "ما الهدف من مشاركة Wireframe مع الفريق أو العميل؟", "o": ["الحصول على آراء وتغذية راجعة تساعد على اتخاذ قرارات أفضل", "اعتماد التصميم دون تعديل", "زيادة زمن المشروع", "تجنب النقاش"], "a": 0}, {"q": "أي تسلسل يعكس الإرشادات بصورة صحيحة؟", "o": ["تحديد الهدف ثم المستخدمين ثم المحتوى ثم الرسم الأولي ثم الرموز ثم المشاركة", "اختيار الألوان ثم البرمجة ثم المستخدمين", "المشاركة ثم تحديد الهدف ثم المحتوى", "استخدام عناصر حقيقية ثم الرسم بالقلم"], "a": 0}, {"q": "أي تصرف يخالف مبادئ Wireframe الأولي؟", "o": ["التركيز المبكر على الألوان والصور النهائية", "استخدام خطوط لتمثيل النص", "تحديد هدف الصفحة", "مشاركة الرسم مع الفريق"], "a": 0}, {"q": "ما المقصود بـUser Flow؟", "o": ["سلسلة الخطوات والقرارات التي يمر بها المستخدم أثناء التفاعل مع المنتج لتحقيق هدف معين", "وصف الشخصية المستهدفة", "توزيع العناصر داخل شاشة واحدة", "قائمة بالألوان والخطوط"], "a": 0}, {"q": "يبدأ User Flow عادةً من:", "o": ["نقطة دخول أو بداية تفاعل المستخدم", "مرحلة الإطلاق النهائي", "قاعدة البيانات", "صفحة التصميم الداخلي فقط"], "a": 0}, {"q": "ينتهي User Flow عندما:", "o": ["يحقق المستخدم هدفه أو يصل إلى نتيجة محددة", "يغير لون الواجهة", "ينتهي التصميم البصري", "يكتمل إنشاء Persona"], "a": 0}, {"q": "ما الذي يمثله User Flow بين نقطة البداية والنهاية؟", "o": ["الشاشات والإجراءات والقرارات والمسارات المحتملة", "خصائص الجهاز", "ألوان الهوية", "فريق التطوير"], "a": 0}, {"q": "الهدف من User Flow هو:", "o": ["تمثيل مسار تفاعل المستخدم بطريقة واضحة ومنطقية", "وصف الشكل النهائي للواجهة", "كتابة الشيفرة", "إنشاء Persona"], "a": 0}, {"q": "تساعد مخططات User Flow على:", "o": ["اكتشاف الخطوات غير الضرورية أو المعقدة", "زيادة التعقيد", "إخفاء نقاط القرار", "إلغاء الاختبار"], "a": 0}, {"q": "أي عنصر في User Flow يعبّر غالباً عن قرار؟", "o": ["شكل ماسي", "مستطيل يمثل شاشة", "دائرة تمثل بداية فقط", "خطوط النص"], "a": 0}, {"q": "أي عنصر يعبّر غالباً عن خطوة أو شاشة في User Flow؟", "o": ["مستطيل أو شكل يمثل الإجراء", "شكل ماسي فقط", "صورة Persona", "لوحة ألوان"], "a": 0}, {"q": "ما أهمية User Flow للمصمم؟", "o": ["يساعده على التركيز على ما يحتاجه المستخدم وتوفير مسار واضح", "يجعله يركز على الزخرفة فقط", "يمنع دراسة البدائل", "يستبدل Wireframe نهائياً"], "a": 0}, {"q": "User Flow الجيد ينبغي أن:", "o": ["يقود المستخدم إلى هدفه بأقل تعقيد ممكن", "يزيد عدد الخطوات", "يحتوي قرارات غير مفهومة", "يمنع الرجوع"], "a": 0}, {"q": "ما الفرق الأساسي بين Wireframe وUser Flow؟", "o": ["Wireframe يوضح بنية الشاشة، وUser Flow يوضح الانتقال بين الخطوات والشاشات", "كلاهما يمثل Persona", "Wireframe يوضح قاعدة البيانات، وUser Flow الألوان", "لا فرق بينهما"], "a": 0}, {"q": "ما الفرق بين Persona وWireframe؟", "o": ["Persona تمثل المستخدم، وWireframe يمثل بنية الواجهة", "Persona تمثل مسار التنقل، وWireframe يمثل المستخدم", "كلاهما تصميم نهائي", "كلاهما استبيان"], "a": 0}, {"q": "أي أداة تستخدم أولاً لفهم من نصمم له؟", "o": ["Persona", "Wireframe", "User Flow فقط", "Prototype النهائي"], "a": 0}, {"q": "أي أداة تستخدم لتخطيط مكان الأزرار والمحتوى داخل الشاشة؟", "o": ["Wireframe", "Persona", "User Flow فقط", "استبيان"], "a": 0}, {"q": "أي أداة تستخدم لتوضيح الطريق من اختيار مهمة إلى الوصول للتفاصيل؟", "o": ["User Flow", "Persona", "Wireframe ثابت", "لوحة ألوان"], "a": 0}, {"q": "في مثال تطبيق مكتبي، ماذا يمثل انتقال المستخدم من الصفحة الرئيسية إلى اختيار قسم؟", "o": ["جزءاً من User Flow", "معلومة ديموغرافية", "عنصراً في Persona", "لوناً في Wireframe"], "a": 0}, {"q": "في مثال User Flow لتطبيق مكتبي، وجود عدة فروع بعد الصفحة الرئيسية يعني:", "o": ["وجود مسارات واختيارات متعددة للمستخدم", "وجود خطأ في التصميم بالضرورة", "أن التطبيق لا يحتاج Persona", "أن Wireframe غير مطلوب"], "a": 0}, {"q": "أي سؤال يساعد User Flow على الإجابة عنه؟", "o": ["ما الخطوات التي يسلكها المستخدم للوصول إلى هدفه؟", "ما عمر المستخدم؟", "ما لون الشعار؟", "ما نوع الخط؟"], "a": 0}, {"q": "أي سؤال يساعد Wireframe على الإجابة عنه؟", "o": ["أين توضع العناصر الأساسية داخل الصفحة؟", "من هو المستخدم المستهدف؟", "ما خطوات التنقل بين الصفحات؟", "ما العقبات الشخصية للمستخدم؟"], "a": 0}, {"q": "أي سؤال تساعد Persona على الإجابة عنه؟", "o": ["من هو المستخدم وما أهدافه وتحدياته؟", "كيف توزع العناصر؟", "ما المسار بين الشاشات؟", "ما دقة الصور؟"], "a": 0}, {"q": "عند تصميم تطبيق لمستخدمين كبار السن، أي قرار يتأثر مباشرة بالـPersona؟", "o": ["تكبير النصوص وتبسيط التفاعل وفق قدراتهم", "اختيار قاعدة بيانات مختلفة فقط", "تغيير لغة البرمجة", "زيادة عدد الشاشات دون سبب"], "a": 0}, {"q": "عندما يكشف User Flow أن المستخدم يمر بسبع خطوات لإنجاز مهمة بسيطة، فالقرار الأنسب هو:", "o": ["تبسيط المسار وتقليل الخطوات غير الضرورية", "إضافة خطوات أكثر", "تغيير صورة Persona فقط", "إضافة ألوان جديدة"], "a": 0}, {"q": "عندما يظهر Wireframe ازدحاماً كبيراً في الصفحة، ينبغي:", "o": ["إعادة تنظيم العناصر وتقليل المحتوى أو توزيعه بشكل أفضل", "الانتقال مباشرة إلى البرمجة", "إضافة صور حقيقية", "تجاهل المشكلة"], "a": 0}, {"q": "العلاقة الصحيحة بين Persona وWireframe وUser Flow هي:", "o": ["Persona تفهم المستخدم، User Flow يحدد مساره، وWireframe ينظم الواجهات التي يمر بها", "الثلاثة أدوات متطابقة", "Wireframe يسبق فهم المستخدم دائماً", "User Flow يحدد الألوان"], "a": 0}, {"q": "أي خيار يعبّر عن عملية تصميم أكثر نضجاً؟", "o": ["بناء Persona ثم تخطيط User Flow ثم رسم Wireframes ومراجعتها", "رسم التصميم النهائي مباشرة", "اختيار الصور ثم تحديد المستخدم", "برمجة التطبيق قبل فهم الهدف"], "a": 0}];
+const tf = [{"q": "Persona نموذج افتراضي يمثل فئة حقيقية من المستخدمين المستهدفين.", "a": true}, {"q": "يجوز بناء Persona بالكامل من خيال المصمم دون أي بيانات أو أبحاث.", "a": false}, {"q": "قد تشمل Persona العمر والتعليم والهوايات والأهداف والتحديات.", "a": true}, {"q": "الهدف من Persona هو تمثيل البنية الداخلية للواجهة.", "a": false}, {"q": "تساعد Persona على اتخاذ قرارات تصميم أقرب إلى احتياجات المستخدم الفعلي.", "a": true}, {"q": "Wireframe تصميم نهائي يحتوي الألوان والصور الحقيقية والتفاصيل الكاملة.", "a": false}, {"q": "يركز Wireframe على توزيع العناصر والبنية العامة للصفحة.", "a": true}, {"q": "يمكن استخدام مربعات وخطوط رمزية داخل Wireframe بدلاً من المحتوى الحقيقي.", "a": true}, {"q": "يُفضّل البدء بالألوان النهائية قبل تحديد هدف الصفحة.", "a": false}, {"q": "تحديد الهدف الأساسي هو أول إرشاد عند البدء بالمخطط الشبكي.", "a": true}, {"q": "تحديد المستخدمين بدقة يساعد على تصميم واجهة تناسب احتياجاتهم.", "a": true}, {"q": "كمية المحتوى لا تؤثر إطلاقاً في توزيع عناصر Wireframe.", "a": false}, {"q": "البدء بالقلم والورقة يسهّل تجربة الأفكار وتعديلها بسرعة.", "a": true}, {"q": "استخدام الصور والنصوص الحقيقية ضروري في أول نسخة من Wireframe.", "a": false}, {"q": "مشاركة Wireframe مع الفريق تساعد على الحصول على تغذية راجعة.", "a": true}, {"q": "يجب الاحتفاظ بالـWireframe سرياً حتى ينتهي التصميم النهائي.", "a": false}, {"q": "User Flow سلسلة من الخطوات والقرارات التي يمر بها المستخدم لتحقيق هدف.", "a": true}, {"q": "User Flow يوضح شكل شاشة واحدة فقط ولا يوضح الانتقال بينها.", "a": false}, {"q": "قد يحتوي User Flow على أكثر من مسار حسب قرارات المستخدم.", "a": true}, {"q": "الهدف من User Flow زيادة عدد الخطوات حتى يشعر المستخدم بالتفاعل.", "a": false}, {"q": "يساعد User Flow على اكتشاف المسارات المعقدة أو غير الضرورية.", "a": true}, {"q": "الشكل الماسي في مخططات التدفق يستخدم غالباً لتمثيل قرار.", "a": true}, {"q": "Wireframe وUser Flow أداتان متطابقتان تماماً.", "a": false}, {"q": "Persona تركز على المستخدم، بينما Wireframe يركز على بنية الواجهة.", "a": true}, {"q": "يمكن أن تؤثر نتائج Persona في حجم النص وطريقة التفاعل.", "a": true}, {"q": "إذا كان المسار طويلاً ومعقداً، فلا علاقة لذلك بتجربة المستخدم.", "a": false}, {"q": "يساعد User Flow المصمم على رؤية الرحلة من نقطة البداية إلى تحقيق الهدف.", "a": true}, {"q": "قد يسبق رسم Wireframe تحديد المستخدم والهدف والمحتوى.", "a": false}, {"q": "يمكن استخدام Wireframe لمناقشة التصميم قبل تنفيذ الواجهة فعلياً.", "a": true}, {"q": "دمج Persona وUser Flow وWireframe يعطي فهماً أفضل للمستخدم والرحلة والواجهة.", "a": true}];
+const quiz = document.getElementById('quiz');
+
+function render() {
+  quiz.innerHTML = '';
+  mcq.forEach((item,i) => {
+    const el = document.createElement('article');
+    el.className='question'; el.dataset.type='mcq';
+    el.innerHTML = `<div class="qtop"><span class="num">${i+1}</span><div class="qtext">${item.q}</div><span class="type">اختيار من متعدد</span></div>
+      <div class="options">${item.o.map((o,j)=>`<label class="option"><input type="radio" name="mcq${i}" value="${j}"><span>${o}</span></label>`).join('')}</div>
+      <div class="explanation" id="exp-mcq-${i}"></div>`;
+    quiz.appendChild(el);
+  });
+  tf.forEach((item,i) => {
+    const n=mcq.length+i+1;
+    const el=document.createElement('article');
+    el.className='question'; el.dataset.type='tf';
+    el.innerHTML=`<div class="qtop"><span class="num">${n}</span><div class="qtext">${item.q}</div><span class="type">صح أو خطأ</span></div>
+      <div class="options">
+      <label class="option"><input type="radio" name="tf${i}" value="true"><span>صح</span></label>
+      <label class="option"><input type="radio" name="tf${i}" value="false"><span>خطأ</span></label>
+      </div><div class="explanation" id="exp-tf-${i}"></div>`;
+    quiz.appendChild(el);
+  });
+  document.querySelectorAll('input').forEach(x=>x.addEventListener('change',updateProgress));
+}
+function updateProgress(){
+ const answered=document.querySelectorAll('input:checked').length;
+ const pct=Math.round(answered/(mcq.length+tf.length)*100);
+ document.getElementById('progressBar').style.width=pct+'%';
+ document.getElementById('progressText').textContent=pct+'%';
+}
+function submitQuiz(){
+ let score=0, answered=0;
+ mcq.forEach((item,i)=>{
+   const chosen=document.querySelector(`input[name="mcq${i}"]:checked`);
+   const labels=[...document.querySelectorAll(`input[name="mcq${i}"]`)].map(x=>x.closest('.option'));
+   labels.forEach((l,j)=>{l.classList.remove('correct','wrong'); if(j===item.a) l.classList.add('correct')});
+   const exp=document.getElementById(`exp-mcq-${i}`);
+   if(chosen){answered++; if(+chosen.value===item.a){score++;exp.className='explanation show good';exp.textContent='إجابة صحيحة';}else{chosen.closest('.option').classList.add('wrong');exp.className='explanation show bad';exp.textContent='الإجابة الصحيحة: '+item.o[item.a];}}
+   else{exp.className='explanation show bad';exp.textContent='لم تتم الإجابة — الإجابة الصحيحة: '+item.o[item.a];}
+ });
+ tf.forEach((item,i)=>{
+   const chosen=document.querySelector(`input[name="tf${i}"]:checked`);
+   const labels=[...document.querySelectorAll(`input[name="tf${i}"]`)].map(x=>x.closest('.option'));
+   labels.forEach((l,j)=>{l.classList.remove('correct','wrong'); const val=j===0; if(val===item.a)l.classList.add('correct')});
+   const exp=document.getElementById(`exp-tf-${i}`);
+   if(chosen){answered++; const val=chosen.value==='true'; if(val===item.a){score++;exp.className='explanation show good';exp.textContent='إجابة صحيحة';}else{chosen.closest('.option').classList.add('wrong');exp.className='explanation show bad';exp.textContent='الإجابة الصحيحة: '+(item.a?'صح':'خطأ');}}
+   else{exp.className='explanation show bad';exp.textContent='لم تتم الإجابة — الإجابة الصحيحة: '+(item.a?'صح':'خطأ');}
+ });
+ const total=mcq.length+tf.length,pct=Math.round(score/total*100);
+ const result=document.getElementById('result');result.classList.add('show');
+ document.getElementById('scoreValue').textContent=pct+'%';
+ document.getElementById('scoreCircle').style.setProperty('--pct',pct+'%');
+ document.getElementById('resultTitle').textContent=pct>=85?'ممتاز جداً!':pct>=70?'نتيجة جيدة':pct>=50?'تحتاج إلى مراجعة إضافية':'راجع الفصل بعناية';
+ document.getElementById('resultDetails').textContent=`أجبت عن ${answered} من ${total}، وحصلت على ${score} إجابة صحيحة.`;
+ window.scrollTo({top:document.querySelector('.shell').offsetTop-85,behavior:'smooth'});
+}
+function resetQuiz(){
+ document.querySelectorAll('input').forEach(x=>{x.checked=false;x.disabled=false});
+ document.querySelectorAll('.option').forEach(x=>x.classList.remove('correct','wrong'));
+ document.querySelectorAll('.explanation').forEach(x=>{x.className='explanation';x.textContent=''});
+ document.getElementById('result').classList.remove('show');updateProgress();window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('.filter button').forEach(btn=>btn.addEventListener('click',()=>{
+ document.querySelectorAll('.filter button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
+ const f=btn.dataset.filter;document.querySelectorAll('.question').forEach(q=>q.style.display=(f==='all'||q.dataset.type===f)?'block':'none');
+}));
+render();
+</script>
+</body>
+</html>

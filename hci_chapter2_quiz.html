@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HCI Chapter 2 Interactive Quiz</title>
+<style>
+:root {
+  --primary:#4338ca; --primary2:#7c3aed; --accent:#06b6d4;
+  --bg:#f5f7ff; --card:#ffffff; --text:#182033; --muted:#667085;
+  --success:#138a56; --danger:#d92d20; --border:#e5e7eb;
+  --shadow:0 18px 55px rgba(67,56,202,.12);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:
+radial-gradient(circle at 10% 0%,rgba(124,58,237,.10),transparent 28%),
+radial-gradient(circle at 90% 6%,rgba(6,182,212,.10),transparent 30%),var(--bg);color:var(--text)}
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(16px);border-bottom:1px solid rgba(229,231,235,.85)}
+.nav{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:14px 22px;gap:20px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:900;color:var(--primary);white-space:nowrap}
+.brand-badge{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--primary),var(--primary2));color:#fff;display:grid;place-items:center;box-shadow:0 10px 25px rgba(67,56,202,.28)}
+.links{display:flex;gap:6px;align-items:center;direction:ltr;flex-wrap:wrap}
+.links a{text-decoration:none;color:#475467;padding:9px 12px;border-radius:10px;font-size:14px;font-weight:700}
+.links a:hover,.links a.active{background:#eef2ff;color:var(--primary)}
+.hero{max-width:1200px;margin:34px auto 20px;padding:0 22px}
+.hero-card{background:linear-gradient(135deg,#312e81 0%,#5b21b6 55%,#0e7490 120%);border-radius:28px;color:white;padding:34px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero-card:before,.hero-card:after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.08)}
+.hero-card:before{width:260px;height:260px;left:-70px;top:-110px}
+.hero-card:after{width:180px;height:180px;right:-35px;bottom:-90px}
+.eyebrow{display:inline-flex;background:rgba(255,255,255,.14);padding:8px 13px;border-radius:999px;font-weight:800;font-size:13px}
+h1{font-size:clamp(28px,5vw,48px);margin:15px 0 10px;line-height:1.25}
+.hero p{max-width:760px;line-height:1.9;margin:0;color:#e8e7ff}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:25px;max-width:650px}
+.stat{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:14px;text-align:center}
+.stat strong{font-size:24px;display:block}
+.shell{max-width:1200px;margin:0 auto;padding:0 22px 50px;display:grid;grid-template-columns:270px 1fr;gap:24px;align-items:start}
+.sidebar{position:sticky;top:92px;background:var(--card);border:1px solid var(--border);border-radius:22px;padding:18px;box-shadow:0 12px 35px rgba(16,24,40,.06)}
+.progress-title{display:flex;justify-content:space-between;font-weight:800;margin-bottom:10px}
+.progress{height:11px;background:#eef2f6;border-radius:999px;overflow:hidden}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--primary2),var(--accent));transition:.3s}
+.side-btn{width:100%;border:0;border-radius:13px;padding:12px 14px;margin-top:10px;font-weight:800;cursor:pointer}
+.primary{color:white;background:linear-gradient(135deg,var(--primary),var(--primary2))}
+.secondary{background:#f2f4f7;color:#344054}
+.side-note{font-size:13px;line-height:1.7;color:var(--muted);margin-top:14px}
+.quiz-head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:10px 0 16px}
+.quiz-head h2{margin:0;font-size:24px}
+.filter{display:flex;gap:8px;flex-wrap:wrap}
+.filter button{border:1px solid var(--border);background:#fff;padding:9px 13px;border-radius:999px;cursor:pointer;font-weight:800;color:#475467}
+.filter button.active{background:#eef2ff;color:var(--primary);border-color:#c7d2fe}
+.question{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:22px;margin-bottom:16px;box-shadow:0 8px 26px rgba(16,24,40,.045);transition:.2s}
+.question:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(16,24,40,.075)}
+.qtop{display:flex;gap:12px;align-items:flex-start}
+.num{min-width:38px;height:38px;border-radius:12px;background:#eef2ff;color:var(--primary);display:grid;place-items:center;font-weight:900}
+.qtext{font-weight:800;line-height:1.8;font-size:17px}
+.type{margin-right:auto;white-space:nowrap;font-size:12px;font-weight:900;padding:6px 9px;border-radius:999px;background:#ecfeff;color:#0e7490}
+.options{display:grid;gap:10px;margin-top:17px}
+.option{display:flex;gap:11px;align-items:flex-start;border:1px solid var(--border);border-radius:14px;padding:13px 14px;cursor:pointer;transition:.2s;background:#fff}
+.option:hover{border-color:#a5b4fc;background:#fafaff}
+.option input{margin-top:4px;accent-color:var(--primary);transform:scale(1.15)}
+.option.correct{border-color:#86efac;background:#f0fdf4;color:#166534}
+.option.wrong{border-color:#fda29b;background:#fff1f0;color:#b42318}
+.explanation{display:none;margin-top:13px;border-radius:12px;padding:11px 13px;font-size:14px;font-weight:700}
+.explanation.show{display:block}
+.explanation.good{background:#ecfdf3;color:#067647}
+.explanation.bad{background:#fef3f2;color:#b42318}
+.result{display:none;background:#fff;border:1px solid var(--border);border-radius:24px;padding:26px;margin-bottom:20px;box-shadow:var(--shadow)}
+.result.show{display:block}
+.score-circle{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;margin:0 auto 14px;background:conic-gradient(var(--primary) var(--pct),#eaecf0 0);position:relative}
+.score-circle:after{content:"";position:absolute;width:118px;height:118px;background:#fff;border-radius:50%}
+.score-circle strong{position:relative;z-index:2;font-size:28px;color:var(--primary)}
+.result h3,.result p{text-align:center}
+footer{background:#111827;color:#d1d5db;text-align:center;padding:28px 15px;margin-top:25px}
+footer strong{color:white}
+.to-top{position:fixed;left:22px;bottom:22px;width:46px;height:46px;border:0;border-radius:15px;background:var(--primary);color:#fff;font-size:20px;cursor:pointer;box-shadow:0 12px 30px rgba(67,56,202,.3)}
+@media(max-width:900px){.shell{grid-template-columns:1fr}.sidebar{position:static}.links{display:none}}
+@media(max-width:600px){.hero-card{padding:25px 20px;border-radius:22px}.stats{grid-template-columns:1fr}.question{padding:17px}.qtop{flex-wrap:wrap}.type{margin-right:50px}}
+</style>
+</head>
+<body>
+<header>
+  <nav class="nav">
+    <div class="brand"><span class="brand-badge">HCI</span><span>Interactive Learning</span></div>
+    <div class="links">
+      <a href="index.html">Home</a>
+      <a href="hci_chapter1_quiz.html">Chapter 1</a>
+      <a class="active" href="hci_chapter2_quiz.html">Chapter 2</a>
+      <a href="hci_chapter3_quiz.html">Chapter 3</a>
+      <a href="hci_chapter4_quiz.html">Chapter 4</a>
+      <a href="hci_chapter5_quiz.html">Chapter 5</a>
+      <a href="hci_chapter6_quiz.html">Chapter 6</a>
+    </div>
+  </nav>
+</header>
+
+<section class="hero">
+ <div class="hero-card">
+   <span class="eyebrow">Human Computer Interaction • Chapter 2</span>
+   <h1>اختبار فهم خصائص المستخدمين وتجربة المستخدم</h1>
+   <p>اختبار شامل ودقيق يغطي مفهوم تجربة المستخدم، قرص العسل، مسار UX، المقابلات والاستبيانات وأنواعها.</p>
+   <div class="stats">
+     <div class="stat"><strong>90</strong><span>سؤالاً</span></div>
+     <div class="stat"><strong>60</strong><span>اختيار من متعدد</span></div>
+     <div class="stat"><strong>30</strong><span>صح أو خطأ</span></div>
+   </div>
+ </div>
+</section>
+
+<main class="shell">
+ <aside class="sidebar">
+   <div class="progress-title"><span>نسبة الإنجاز</span><span id="progressText">0%</span></div>
+   <div class="progress"><span id="progressBar"></span></div>
+   <button class="side-btn primary" onclick="submitQuiz()">تسليم الاختبار</button>
+   <button class="side-btn secondary" onclick="resetQuiz()">إعادة الاختبار</button>
+   <div class="side-note">اختر إجابة واحدة لكل سؤال. بعد التسليم ستظهر الإجابات الصحيحة والخاطئة والنتيجة النهائية.</div>
+ </aside>
+
+ <section>
+   <div id="result" class="result">
+     <div class="score-circle" id="scoreCircle"><strong id="scoreValue">0%</strong></div>
+     <h3 id="resultTitle"></h3>
+     <p id="resultDetails"></p>
+   </div>
+
+   <div class="quiz-head">
+     <h2>أسئلة الاختبار</h2>
+     <div class="filter">
+       <button class="active" data-filter="all">الكل</button>
+       <button data-filter="mcq">اختيار من متعدد</button>
+       <button data-filter="tf">صح أو خطأ</button>
+     </div>
+   </div>
+   <div id="quiz"></div>
+ </section>
+</main>
+
+<footer>تم التطوير من قبل <strong>Tech Blogger Team</strong></footer>
+<button class="to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="العودة للأعلى">↑</button>
+
+<script>
+const mcq = [{"q": "ما التعريف الأدق لتجربة المستخدم (UX) وفق الفصل؟", "o": ["مجموعة الألوان والخطوط المستخدمة في الواجهة فقط", "مجموعة المشاعر والسلوكيات والانطباعات والأفعال التي تتولد لدى الإنسان أثناء استخدام نظام أو خدمة أو منتج", "قياس سرعة تحميل صفحات الموقع فقط", "طريقة برمجية لاختبار كفاءة الخادم"], "a": 1}, {"q": "أي عنصر مما يلي يدخل ضمن تجربة المستخدم؟", "o": ["مشاعر المستخدم وسلوكياته وانطباعاته أثناء الاستخدام", "نوع المعالج فقط", "عدد ملفات المشروع", "لغة البرمجة المستخدمة حصراً"], "a": 0}, {"q": "ما الهدف الأساسي من تجربة المستخدم؟", "o": ["زيادة عدد عناصر الواجهة", "تحقيق مستوى عالٍ من الرضا والقبول عبر تفاعل سلس ومريح وفعال", "إجبار المستخدم على تعلّم النظام بالتجربة", "تقليل وظائف المنتج إلى وظيفة واحدة"], "a": 1}, {"q": "تسعى UX الناجحة إلى جعل التفاعل مع المنتج:", "o": ["سلساً ومريحاً وفعالاً", "طويلاً ومعقداً", "غامضاً وغير متوقع", "معتمداً على التعليمات فقط"], "a": 0}, {"q": "عند استخدام UX في التصميم، أي مجموعة عوامل ينبغي دمجها؟", "o": ["التصميم البصري وسهولة الاستخدام واتساق التفاعل وسرعة الأداء وجودة المحتوى", "الألوان والصور فقط", "البرمجة وقاعدة البيانات فقط", "الإعلانات وعدد الزوار فقط"], "a": 0}, {"q": "تصميم تجربة المستخدم UX Design هو:", "o": ["مجال يهتم بتشكيل وتحسين التفاعل والتجربة أثناء استخدام المنتجات أو الخدمات", "عملية لاختيار ألوان العلامة التجارية فقط", "طريقة لزيادة سرعة الشبكة", "مرحلة تحدث بعد إطلاق المنتج فقط"], "a": 0}, {"q": "وفق الإحصائية الواردة، كم تبلغ نسبة مستخدمي المواقع الذين يغادرون بسبب رداءة تصميم تجربة المستخدم؟", "o": ["44%", "62%", "68%", "85%"], "a": 2}, {"q": "وفق الفصل، يمكن اكتشاف نحو 85% من مشكلات UX من خلال اختبار عينة مكوّنة من:", "o": ["3 أشخاص", "5 أشخاص", "10 أشخاص", "40 شخصاً"], "a": 1}, {"q": "النسبة المذكورة للمستهلكين الإلكترونيين الذين سيخبرون أصدقاءهم عن تجربة سيئة هي:", "o": ["44%", "50%", "62%", "68%"], "a": 0}, {"q": "وفق الإحصائية، نسبة العملاء الذين يحددون مشترياتهم المستقبلية بناءً على تجاربهم السابقة هي:", "o": ["44%", "50%", "62%", "85%"], "a": 2}, {"q": "ما النتيجة المذكورة لتحسين Amazon لتجربة المستخدم؟", "o": ["خفض المبيعات 300 مليون دولار", "زيادة المبيعات بأكثر من 300 مليون دولار سنوياً", "زيادة عدد الموظفين فقط", "تقليل عدد المنتجات"], "a": 1}, {"q": "يُعرض نموذج مكونات UX في الفصل على شكل:", "o": ["هرم ماسلو", "دائرة ديكارتية", "قرص العسل Honeycomb", "مخطط جانت"], "a": 2}, {"q": "المكون المركزي في قرص العسل لتجربة المستخدم هو:", "o": ["Useful", "Valuable", "Credible", "Desirable"], "a": 1}, {"q": "أي مكوّن في قرص العسل يعني أن الواجهة سهلة الاستخدام وتلبّي احتياجات المستخدمين بفعالية؟", "o": ["Usable", "Findable", "Credible", "Valuable"], "a": 0}, {"q": "المكوّن Useful يعني أن المنتج:", "o": ["يمكن الوصول إليه من ذوي الإعاقة فقط", "يقدم قيمة وفائدة للمستخدم عبر حل مشكلة أو تلبية احتياج", "جذاب بصرياً فقط", "موثوق من دون أن يكون مفيداً"], "a": 1}, {"q": "المكوّن Desirable يركز على أن يكون التصميم:", "o": ["جذاباً بصرياً ومثيراً لإعجاب المستخدم ومتوافقاً مع ذوقه", "مجاني الاستخدام", "سريع التحميل فقط", "متوافقاً مع قارئ الشاشة فقط"], "a": 0}, {"q": "المكوّن Findable يعني أن:", "o": ["المعلومات والمحتوى منظم ويمكن العثور عليه بسهولة", "المنتج يحقق ربحاً مرتفعاً", "المستخدم يثق بالمعلومات", "التصميم جميل بصرياً"], "a": 0}, {"q": "أي مكون يفرض أن يكون المنتج متاحاً لجميع المستخدمين بمن فيهم ذوو الإعاقة؟", "o": ["Accessible", "Useful", "Desirable", "Credible"], "a": 0}, {"q": "المكوّن Credible يعني أن المنتج:", "o": ["يبدو موثوقاً ويعطي انطباعاً إيجابياً بالمصداقية", "يحتوي وظائف كثيرة", "يستخدم ألواناً جذابة", "يوفر بحثاً داخلياً فقط"], "a": 0}, {"q": "المكوّن Valuable يعني أن المنتج:", "o": ["يقدم قيمة ملموسة للمستخدم ويحقق له مزيداً من الفائدة", "يستخدم أيقونات مألوفة", "يمكن الوصول إليه فقط", "يحتوي معلومات مرتبة"], "a": 0}, {"q": "أي مما يلي ليس من مكونات قرص العسل السبعة؟", "o": ["Useful", "Usable", "Profitable", "Accessible"], "a": 2}, {"q": "ما أول خطوة في مسار تجربة المستخدم؟", "o": ["Research", "Strategy", "Analysis", "Design"], "a": 1}, {"q": "في مرحلة Strategy يتم:", "o": ["تحديد أهداف المنتج أو التطبيق وفهم الجمهور المستهدف والرؤية العامة", "إنشاء النماذج التجريبية", "جمع ردود الأفعال", "إطلاق المنتج للجمهور"], "a": 0}, {"q": "مرحلة Research تتضمن:", "o": ["جمع معلومات عن المستخدمين المستهدفين ودراسة توقعاتهم واحتياجاتهم وسياق الاستخدام", "اختيار ألوان الواجهة", "تنفيذ المنتج النهائي", "كتابة تقرير الإطلاق"], "a": 0}, {"q": "دراسات المستخدم وأبحاث السوق والمنافسين تنتمي إلى مرحلة:", "o": ["Strategy", "Research", "Production", "Evaluation"], "a": 1}, {"q": "في مرحلة Analysis يتم:", "o": ["تحليل البيانات والمعلومات المستخرجة لاكتشاف الأنماط والاحتياجات المشتركة", "إطلاق المنتج نهائياً", "برمجة الواجهة مباشرة", "اختيار عينة الاستبيان فقط"], "a": 0}, {"q": "الترتيب الصحيح لأول ثلاث مراحل في UX Journey هو:", "o": ["Strategy ثم Research ثم Analysis", "Research ثم Strategy ثم Design", "Analysis ثم Strategy ثم Production", "Strategy ثم Design ثم Research"], "a": 0}, {"q": "في مرحلة Design يتم:", "o": ["تطوير تصاميم أولية للواجهة بناءً على البيانات والتحليل ومبادئ UX", "إطلاق المنتج للجمهور", "جمع بيانات السوق فقط", "تنفيذ البنية النهائية دون نموذج أولي"], "a": 0}, {"q": "مرحلة Production تعني:", "o": ["تنفيذ التصاميم فعلياً وتطوير الواجهة وإنشاء عناصرها", "تحديد أهداف المنتج", "إجراء مقابلات فقط", "تقييم النموذج قبل إنشائه"], "a": 0}, {"q": "في مرحلة Prototyping يتم:", "o": ["إنشاء نماذج تجريبية واختبارها مع مجموعة صغيرة وجمع ردود الأفعال", "إطلاق المنتج النهائي", "تحليل المنافسين فقط", "صياغة استراتيجية العمل"], "a": 0}, {"q": "المرحلة التي تتحقق فيها النماذج التجريبية والتصاميم من تلبية احتياجات المستخدمين هي:", "o": ["Evaluation", "Production", "Strategy", "Research"], "a": 0}, {"q": "ما آخر مرحلة في مسار UX؟", "o": ["Evaluation", "Final Launch", "Design", "Analysis"], "a": 1}, {"q": "بعد التحسين والتقييم، يتم في Final Launch:", "o": ["إطلاق المنتج نهائياً بعد الاختبارات النهائية والتحضير", "بدء البحث من جديد دون إطلاق", "إنشاء أول نموذج ورقي", "اختيار الجمهور المستهدف"], "a": 0}, {"q": "أي ترتيب صحيح للمراحل من التصميم حتى الإطلاق؟", "o": ["Design → Production → Prototyping → Evaluation → Final Launch", "Design → Evaluation → Production → Research → Final Launch", "Production → Design → Strategy → Final Launch", "Prototyping → Design → Research → Evaluation"], "a": 0}, {"q": "المقابلات في UX تمثل:", "o": ["أسلوباً لجمع معلومات مباشرة من المستخدمين المستهدفين أو المحتملين", "طريقة لاختبار سرعة الخادم", "وسيلة لتحديد ألوان الشعار", "أداة لتحليل الشيفرة"], "a": 0}, {"q": "ما الذي تتيحه المقابلات للمصممين؟", "o": ["التواصل المباشر مع المستخدمين وفهم احتياجاتهم وتوقعاتهم وتجاربهم", "تجنب التعامل مع المستخدم", "الحصول على بيانات كمية فقط", "الاستغناء عن التحليل"], "a": 0}, {"q": "أي مما يلي يعد فائدة للمقابلات؟", "o": ["فهم أعمق للاحتياجات", "منع اكتشاف التحديات", "تقليل التواصل مع الجمهور", "اتخاذ قرارات عشوائية"], "a": 0}, {"q": "تساعد المقابلات في توجيه القرارات التصميمية لأنها:", "o": ["توفر رؤى قيّمة لتحسين التصميم بما يناسب احتياجات المستخدمين", "تعتمد على رأي المصمم فقط", "تلغي الحاجة لفهم الجمهور", "تحدد السعر النهائي للمنتج"], "a": 0}, {"q": "أي نوع مقابلات يُجرى وجهاً لوجه مع مستخدمين فعليين؟", "o": ["مقابلات مع المستخدمين", "مقابلات جماعية", "مقابلات هاتفية", "مقابلات مرئية عبر الإنترنت"], "a": 0}, {"q": "المقابلات الجماعية تعني:", "o": ["جمع مجموعة من المستخدمين لمناقشة موضوعات محددة وجمع آرائهم وتوجهاتهم", "مكالمة هاتفية مع مستخدم واحد", "نشر أسئلة عبر موقع", "مراقبة الاستخدام دون حديث"], "a": 0}, {"q": "ميزة المقابلات الهاتفية أنها:", "o": ["تجمع المعلومات دون الحاجة إلى وجود جغرافي محدد", "تتطلب حضور الجميع في مكان واحد", "تمنع المتابعة بالأسئلة", "تعتمد على الصور فقط"], "a": 0}, {"q": "المقابلات المرئية عبر الإنترنت تعتمد على:", "o": ["أدوات الفيديو المباشرة لإجراء المقابلة عن بُعد", "الاستبيانات الورقية", "البريد العادي", "الملاحظة الصامتة فقط"], "a": 0}, {"q": "في مثال تطبيق مكتبتي، كم مشاركاً شملتهم المقابلات الهاتفية؟", "o": ["3 مشاركين", "5 مشاركين", "10 مشاركين", "40 مشاركاً"], "a": 0}, {"q": "في مثال تطبيق مكتبتي، المشاركون كانوا ممن:", "o": ["يحبون قراءة الكتب والتعليقات الصوتية", "لا يستخدمون الهواتف", "يعملون في تصميم الواجهات", "يفضلون الألعاب الإلكترونية فقط"], "a": 0}, {"q": "بعد المقابلة في المثال، أُرسلت رسالة للمشارك بهدف:", "o": ["شكره وتحديد الاستفادة من تسجيل المكالمة وإمكانية الرجوع إليه", "إبلاغه بشراء التطبيق", "إرسال نتائج الاستبيان النهائية", "طلب تغيير إجاباته"], "a": 0}, {"q": "تحليل نتائج مقابلات تطبيق مكتبتي تضمن:", "o": ["مقارنة مزايا التطبيق مع تطبيقات مماثلة", "إلغاء دراسة المنافسين", "قياس سرعة المعالج", "اختيار اسم جديد للتطبيق فقط"], "a": 0}, {"q": "الاستبيان في UX هو:", "o": ["أداة لجمع المعلومات تعتمد أسئلة معينة توزّع على مجموعة من المستخدمين", "جلسة حوار فردية فقط", "نموذج أولي للواجهة", "طريقة لبناء قاعدة البيانات"], "a": 0}, {"q": "يهدف الاستبيان إلى جمع:", "o": ["آراء وتوقعات المستخدمين حول جوانب من المنتج أو التجربة", "بيانات الخادم فقط", "آراء المصممين وحدهم", "أكواد المشروع"], "a": 0}, {"q": "إحدى أهم فوائد الاستبيانات هي:", "o": ["جمع كمية كبيرة من البيانات من مجموعة واسعة من المشاركين", "جمع بيانات من شخص واحد فقط", "الاستغناء عن تحليل الاتجاهات", "منع المقارنة بين الإجابات"], "a": 0}, {"q": "كيف تساعد الاستبيانات في توجيه القرارات؟", "o": ["توفر بيانات كمية تساعد على توجيه التصميم وتحديد الأولويات", "تعطي أحكاماً عشوائية", "تقيس جمال الألوان فقط", "تلغي الحاجة للمستخدمين"], "a": 0}, {"q": "تحسين التفاعل مع المستخدمين عبر الاستبيان يعني:", "o": ["تكييف الواجهة بشكل أفضل وفق احتياجاتهم بعد جمع آرائهم", "زيادة عدد الأسئلة دون هدف", "منع التعليقات المفتوحة", "إخفاء نتائج الدراسة"], "a": 0}, {"q": "أي نوع من الاستبيانات يُنشر عبر منصات الإنترنت ووسائل التواصل للوصول إلى جمهور واسع؟", "o": ["الاستبيانات عبر الإنترنت", "الاستبيانات الورقية", "الاستبيانات الهاتفية", "استبيانات ملاحظات الإصدار"], "a": 0}, {"q": "الاستبيانات الورقية مناسبة لـ:", "o": ["توزيع نسخ مطبوعة لجمع البيانات من مجموعات مختلفة", "إجراء مكالمات فيديو", "تقييم قابلية التنقل داخل الواجهة فقط", "جمع أخطاء البرنامج آلياً"], "a": 0}, {"q": "الاستبيانات الهاتفية تُستخدم بهدف:", "o": ["الحصول على تعليقات المستخدمين عبر الهاتف", "نشر رابط على وسائل التواصل", "تقييم نسخة تجريبية دون تواصل", "جمع البيانات الديموغرافية فقط"], "a": 0}, {"q": "استبيانات تقييم المشروع تستخدم لقياس:", "o": ["رضا المستخدمين وتقييم تجربتهم مع المنتج", "خصائص المشاركين الديموغرافية فقط", "أخطاء إصدار معين فقط", "مقاييس التنقل داخل الواجهة فقط"], "a": 0}, {"q": "استبيانات تحديد الاحتياجات تستخدم من أجل:", "o": ["فهم احتياجات المستخدمين وتوقعاتهم وتوجيه التصميم بناء عليها", "قياس سرعة الشبكة", "تقييم إعلان المنتج", "تحديد تكلفة الاستضافة"], "a": 0}, {"q": "استبيانات المعلومات التعريفية تجمع بيانات مثل:", "o": ["العمر والجنس والدراسة والاهتمامات", "سرعة المعالج والذاكرة", "عدد الشاشات", "نوع قاعدة البيانات"], "a": 0}, {"q": "استبيانات مقاييس الاستخدام تهدف إلى:", "o": ["تقييم كيفية استخدام الواجهة وقدرة المستخدم على التنقل والتفاعل معها", "جمع بيانات ديموغرافية", "مقارنة أسعار المنافسين", "اختيار اسم المنتج"], "a": 0}, {"q": "استبيانات ملاحظات الإصدار تجمع ملاحظات المستخدمين حول:", "o": ["إصدار أو تحديث معين لتحسينه لاحقاً", "المرحلة الاستراتيجية فقط", "الهوية الشخصية للمشارك", "عدد الموظفين"], "a": 0}, {"q": "استبيانات ملاحظات الخطأ والمشاكل تجمع تقارير عن:", "o": ["الأخطاء والمشكلات التي يواجهها المستخدم أثناء استخدام المنتج", "الاهتمامات والهوايات فقط", "أسعار الكتب", "ألوان الواجهة المفضلة فقط"], "a": 0}];
+const tf = [{"q": "تجربة المستخدم تشمل المشاعر والسلوكيات والانطباعات والأفعال الناتجة أثناء استخدام نظام أو خدمة أو منتج.", "a": true}, {"q": "UX تقتصر على الشكل البصري للواجهة ولا تشمل الأداء أو المحتوى.", "a": false}, {"q": "تهدف تجربة المستخدم إلى توفير تفاعل سلس ومريح وفعال مع المنتج.", "a": true}, {"q": "تبدأ تجربة المستخدم عند شراء المنتج وتنتهي قبل بدء استخدامه.", "a": false}, {"q": "تصميم UX يهتم بتعزيز رضا المستخدم والفهم العام للمستخدمين.", "a": true}, {"q": "وفق الفصل، 68% من مستخدمي المواقع قد يغادرون بسبب رداءة تصميم تجربة المستخدم.", "a": true}, {"q": "يمكن اكتشاف 85% من مشكلات UX فقط عند اختبار 50 مستخدماً على الأقل.", "a": false}, {"q": "ذكر الفصل أن تحسين UX أدى إلى زيادة مبيعات Amazon بأكثر من 300 مليون دولار سنوياً.", "a": true}, {"q": "يتكون قرص العسل لتجربة المستخدم من سبعة مكونات تحيط بالقيمة Valuable.", "a": true}, {"q": "Usable يعني أن المنتج موثوق فقط، دون علاقة بسهولة الاستخدام.", "a": false}, {"q": "Useful يعني أن المنتج يقدم فائدة أو يحل مشكلة أو يلبي احتياجاً.", "a": true}, {"q": "Desirable يركز على الجاذبية البصرية ومدى توافق التصميم مع ذوق المستخدم.", "a": true}, {"q": "Findable يعني أن المنتج متاح لذوي الإعاقة.", "a": false}, {"q": "Accessible يعني إمكانية استخدام المنتج من مختلف المستخدمين، بمن فيهم ذوو الإعاقة.", "a": true}, {"q": "Credible يعني أن المنتج يعطي انطباعاً بالمصداقية والموثوقية.", "a": true}, {"q": "أول مرحلة في مسار UX هي Analysis.", "a": false}, {"q": "مرحلة Strategy تحدد أهداف المنتج والجمهور المستهدف والرؤية العامة.", "a": true}, {"q": "مرحلة Research تشمل أبحاث المستخدم والسوق والمنافسين.", "a": true}, {"q": "مرحلة Analysis تسبق Research في المسار المعروض في الفصل.", "a": false}, {"q": "في Production يتم تنفيذ التصاميم وتطوير الواجهة فعلياً.", "a": true}, {"q": "Prototyping يعني إطلاق المنتج نهائياً للجمهور.", "a": false}, {"q": "Evaluation تتحقق من أن النماذج والتصاميم تلبي احتياجات المستخدمين والأهداف المحددة.", "a": true}, {"q": "المقابلات وسيلة غير مباشرة لا تسمح بالتواصل مع المستخدمين.", "a": false}, {"q": "تساعد المقابلات على فهم الاحتياجات واكتشاف التحديات وتوجيه القرارات التصميمية.", "a": true}, {"q": "المقابلات الهاتفية تحتاج إلى وجود المشاركين في موقع جغرافي واحد.", "a": false}, {"q": "المقابلات الجماعية تجمع عدداً من المستخدمين لمناقشة موضوعات محددة.", "a": true}, {"q": "الاستبيانات مناسبة لجمع كمية كبيرة من البيانات من مجموعة واسعة.", "a": true}, {"q": "الاستبيانات الورقية تُنشر حصراً عبر الإنترنت.", "a": false}, {"q": "استبيانات المعلومات التعريفية قد تجمع العمر والجنس والدراسة والاهتمامات.", "a": true}, {"q": "استبيانات ملاحظات الخطأ تهدف إلى جمع تقارير عن المشاكل التي يواجهها المستخدمون أثناء استخدام المنتج.", "a": true}];
+const quiz = document.getElementById('quiz');
+
+function render() {
+  quiz.innerHTML = '';
+  mcq.forEach((item,i) => {
+    const el = document.createElement('article');
+    el.className='question'; el.dataset.type='mcq';
+    el.innerHTML = `<div class="qtop"><span class="num">${i+1}</span><div class="qtext">${item.q}</div><span class="type">اختيار من متعدد</span></div>
+      <div class="options">${item.o.map((o,j)=>`<label class="option"><input type="radio" name="mcq${i}" value="${j}"><span>${o}</span></label>`).join('')}</div>
+      <div class="explanation" id="exp-mcq-${i}"></div>`;
+    quiz.appendChild(el);
+  });
+  tf.forEach((item,i) => {
+    const n=mcq.length+i+1;
+    const el=document.createElement('article');
+    el.className='question'; el.dataset.type='tf';
+    el.innerHTML=`<div class="qtop"><span class="num">${n}</span><div class="qtext">${item.q}</div><span class="type">صح أو خطأ</span></div>
+      <div class="options">
+      <label class="option"><input type="radio" name="tf${i}" value="true"><span>صح</span></label>
+      <label class="option"><input type="radio" name="tf${i}" value="false"><span>خطأ</span></label>
+      </div><div class="explanation" id="exp-tf-${i}"></div>`;
+    quiz.appendChild(el);
+  });
+  document.querySelectorAll('input').forEach(x=>x.addEventListener('change',updateProgress));
+}
+function updateProgress(){
+ const answered=document.querySelectorAll('input:checked').length;
+ const pct=Math.round(answered/(mcq.length+tf.length)*100);
+ document.getElementById('progressBar').style.width=pct+'%';
+ document.getElementById('progressText').textContent=pct+'%';
+}
+function submitQuiz(){
+ let score=0, answered=0;
+ mcq.forEach((item,i)=>{
+   const chosen=document.querySelector(`input[name="mcq${i}"]:checked`);
+   const labels=[...document.querySelectorAll(`input[name="mcq${i}"]`)].map(x=>x.closest('.option'));
+   labels.forEach((l,j)=>{l.classList.remove('correct','wrong'); if(j===item.a) l.classList.add('correct')});
+   const exp=document.getElementById(`exp-mcq-${i}`);
+   if(chosen){answered++; if(+chosen.value===item.a){score++;exp.className='explanation show good';exp.textContent='إجابة صحيحة';}else{chosen.closest('.option').classList.add('wrong');exp.className='explanation show bad';exp.textContent='الإجابة الصحيحة: '+item.o[item.a];}}
+   else{exp.className='explanation show bad';exp.textContent='لم تتم الإجابة — الإجابة الصحيحة: '+item.o[item.a];}
+ });
+ tf.forEach((item,i)=>{
+   const chosen=document.querySelector(`input[name="tf${i}"]:checked`);
+   const labels=[...document.querySelectorAll(`input[name="tf${i}"]`)].map(x=>x.closest('.option'));
+   labels.forEach((l,j)=>{l.classList.remove('correct','wrong'); const val=j===0; if(val===item.a)l.classList.add('correct')});
+   const exp=document.getElementById(`exp-tf-${i}`);
+   if(chosen){answered++; const val=chosen.value==='true'; if(val===item.a){score++;exp.className='explanation show good';exp.textContent='إجابة صحيحة';}else{chosen.closest('.option').classList.add('wrong');exp.className='explanation show bad';exp.textContent='الإجابة الصحيحة: '+(item.a?'صح':'خطأ');}}
+   else{exp.className='explanation show bad';exp.textContent='لم تتم الإجابة — الإجابة الصحيحة: '+(item.a?'صح':'خطأ');}
+ });
+ const total=mcq.length+tf.length,pct=Math.round(score/total*100);
+ const result=document.getElementById('result');result.classList.add('show');
+ document.getElementById('scoreValue').textContent=pct+'%';
+ document.getElementById('scoreCircle').style.setProperty('--pct',pct+'%');
+ document.getElementById('resultTitle').textContent=pct>=85?'ممتاز جداً!':pct>=70?'نتيجة جيدة':pct>=50?'تحتاج إلى مراجعة إضافية':'راجع الفصل بعناية';
+ document.getElementById('resultDetails').textContent=`أجبت عن ${answered} من ${total}، وحصلت على ${score} إجابة صحيحة.`;
+ window.scrollTo({top:document.querySelector('.shell').offsetTop-85,behavior:'smooth'});
+}
+function resetQuiz(){
+ document.querySelectorAll('input').forEach(x=>{x.checked=false;x.disabled=false});
+ document.querySelectorAll('.option').forEach(x=>x.classList.remove('correct','wrong'));
+ document.querySelectorAll('.explanation').forEach(x=>{x.className='explanation';x.textContent=''});
+ document.getElementById('result').classList.remove('show');updateProgress();window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('.filter button').forEach(btn=>btn.addEventListener('click',()=>{
+ document.querySelectorAll('.filter button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
+ const f=btn.dataset.filter;document.querySelectorAll('.question').forEach(q=>q.style.display=(f==='all'||q.dataset.type===f)?'block':'none');
+}));
+render();
+</script>
+</body>
+</html>

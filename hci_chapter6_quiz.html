@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HCI Chapter 6 Interactive Quiz</title>
+<style>
+:root {
+  --primary:#4338ca; --primary2:#7c3aed; --accent:#06b6d4;
+  --bg:#f5f7ff; --card:#ffffff; --text:#182033; --muted:#667085;
+  --success:#138a56; --danger:#d92d20; --border:#e5e7eb;
+  --shadow:0 18px 55px rgba(67,56,202,.12);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:
+radial-gradient(circle at 10% 0%,rgba(124,58,237,.10),transparent 28%),
+radial-gradient(circle at 90% 6%,rgba(6,182,212,.10),transparent 30%),var(--bg);color:var(--text)}
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(16px);border-bottom:1px solid rgba(229,231,235,.85)}
+.nav{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:14px 22px;gap:20px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:900;color:var(--primary);white-space:nowrap}
+.brand-badge{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--primary),var(--primary2));color:#fff;display:grid;place-items:center;box-shadow:0 10px 25px rgba(67,56,202,.28)}
+.links{display:flex;gap:6px;align-items:center;direction:ltr;flex-wrap:wrap}
+.links a{text-decoration:none;color:#475467;padding:9px 12px;border-radius:10px;font-size:14px;font-weight:700}
+.links a:hover,.links a.active{background:#eef2ff;color:var(--primary)}
+.hero{max-width:1200px;margin:34px auto 20px;padding:0 22px}
+.hero-card{background:linear-gradient(135deg,#312e81 0%,#5b21b6 55%,#0e7490 120%);border-radius:28px;color:white;padding:34px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero-card:before,.hero-card:after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.08)}
+.hero-card:before{width:260px;height:260px;left:-70px;top:-110px}
+.hero-card:after{width:180px;height:180px;right:-35px;bottom:-90px}
+.eyebrow{display:inline-flex;background:rgba(255,255,255,.14);padding:8px 13px;border-radius:999px;font-weight:800;font-size:13px}
+h1{font-size:clamp(28px,5vw,48px);margin:15px 0 10px;line-height:1.25}
+.hero p{max-width:760px;line-height:1.9;margin:0;color:#e8e7ff}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:25px;max-width:650px}
+.stat{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:14px;text-align:center}
+.stat strong{font-size:24px;display:block}
+.shell{max-width:1200px;margin:0 auto;padding:0 22px 50px;display:grid;grid-template-columns:270px 1fr;gap:24px;align-items:start}
+.sidebar{position:sticky;top:92px;background:var(--card);border:1px solid var(--border);border-radius:22px;padding:18px;box-shadow:0 12px 35px rgba(16,24,40,.06)}
+.progress-title{display:flex;justify-content:space-between;font-weight:800;margin-bottom:10px}
+.progress{height:11px;background:#eef2f6;border-radius:999px;overflow:hidden}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--primary2),var(--accent));transition:.3s}
+.side-btn{width:100%;border:0;border-radius:13px;padding:12px 14px;margin-top:10px;font-weight:800;cursor:pointer}
+.primary{color:white;background:linear-gradient(135deg,var(--primary),var(--primary2))}
+.secondary{background:#f2f4f7;color:#344054}
+.side-note{font-size:13px;line-height:1.7;color:var(--muted);margin-top:14px}
+.quiz-head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:10px 0 16px}
+.quiz-head h2{margin:0;font-size:24px}
+.filter{display:flex;gap:8px;flex-wrap:wrap}
+.filter button{border:1px solid var(--border);background:#fff;padding:9px 13px;border-radius:999px;cursor:pointer;font-weight:800;color:#475467}
+.filter button.active{background:#eef2ff;color:var(--primary);border-color:#c7d2fe}
+.question{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:22px;margin-bottom:16px;box-shadow:0 8px 26px rgba(16,24,40,.045);transition:.2s}
+.question:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(16,24,40,.075)}
+.qtop{display:flex;gap:12px;align-items:flex-start}
+.num{min-width:38px;height:38px;border-radius:12px;background:#eef2ff;color:var(--primary);display:grid;place-items:center;font-weight:900}
+.qtext{font-weight:800;line-height:1.8;font-size:17px}
+.type{margin-right:auto;white-space:nowrap;font-size:12px;font-weight:900;padding:6px 9px;border-radius:999px;background:#ecfeff;color:#0e7490}
+.options{display:grid;gap:10px;margin-top:17px}
+.option{display:flex;gap:11px;align-items:flex-start;border:1px solid var(--border);border-radius:14px;padding:13px 14px;cursor:pointer;transition:.2s;background:#fff}
+.option:hover{border-color:#a5b4fc;background:#fafaff}
+.option input{margin-top:4px;accent-color:var(--primary);transform:scale(1.15)}
+.option.correct{border-color:#86efac;background:#f0fdf4;color:#166534}
+.option.wrong{border-color:#fda29b;background:#fff1f0;color:#b42318}
+.explanation{display:none;margin-top:13px;border-radius:12px;padding:11px 13px;font-size:14px;font-weight:700}
+.explanation.show{display:block}
+.explanation.good{background:#ecfdf3;color:#067647}
+.explanation.bad{background:#fef3f2;color:#b42318}
+.result{display:none;background:#fff;border:1px solid var(--border);border-radius:24px;padding:26px;margin-bottom:20px;box-shadow:var(--shadow)}
+.result.show{display:block}
+.score-circle{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;margin:0 auto 14px;background:conic-gradient(var(--primary) var(--pct),#eaecf0 0);position:relative}
+.score-circle:after{content:"";position:absolute;width:118px;height:118px;background:#fff;border-radius:50%}
+.score-circle strong{position:relative;z-index:2;font-size:28px;color:var(--primary)}
+.result h3,.result p{text-align:center}
+footer{background:#111827;color:#d1d5db;text-align:center;padding:28px 15px;margin-top:25px}
+footer strong{color:white}
+.to-top{position:fixed;left:22px;bottom:22px;width:46px;height:46px;border:0;border-radius:15px;background:var(--primary);color:#fff;font-size:20px;cursor:pointer;box-shadow:0 12px 30px rgba(67,56,202,.3)}
+@media(max-width:900px){.shell{grid-template-columns:1fr}.sidebar{position:static}.links{display:none}}
+@media(max-width:600px){.hero-card{padding:25px 20px;border-radius:22px}.stats{grid-template-columns:1fr}.question{padding:17px}.qtop{flex-wrap:wrap}.type{margin-right:50px}}
+</style>
+</head>
+<body>
+<header>
+  <nav class="nav">
+    <div class="brand"><span class="brand-badge">HCI</span><span>Interactive Learning</span></div>
+    <div class="links">
+      <a href="index.html">Home</a>
+      <a href="hci_chapter1_quiz.html">Chapter 1</a>
+      <a href="hci_chapter2_quiz.html">Chapter 2</a>
+      <a href="hci_chapter3_quiz.html">Chapter 3</a>
+      <a href="hci_chapter4_quiz.html">Chapter 4</a>
+      <a href="hci_chapter5_quiz.html">Chapter 5</a>
+      <a class="active" href="hci_chapter6_quiz.html">Chapter 6</a>
+    </div>
+  </nav>
+</header>
+
+<section class="hero">
+ <div class="hero-card">
+   <span class="eyebrow">Human Computer Interaction • Chapter 6</span>
+   <h1>اختبار قواعد وتخصصات تجربة المستخدم</h1>
+   <p>اختبار شامل ودقيق يغطي مبادئ UX النفسية، قوانين تبسيط التفاعل، تخصصات تجربة المستخدم، الثقافة، الوصول والأخلاقيات.</p>
+   <div class="stats">
+     <div class="stat"><strong>90</strong><span>سؤالاً</span></div>
+     <div class="stat"><strong>60</strong><span>اختيار من متعدد</span></div>
+     <div class="stat"><strong>30</strong><span>صح أو خطأ</span></div>
+   </div>
+ </div>
+</section>
+
+<main class="shell">
+ <aside class="sidebar">
+   <div class="progress-title"><span>نسبة الإنجاز</span><span id="progressText">0%</span></div>
+   <div class="progress"><span id="progressBar"></span></div>
+   <button class="side-btn primary" onclick="submitQuiz()">تسليم الاختبار</button>
+   <button class="side-btn secondary" onclick="resetQuiz()">إعادة الاختبار</button>
+   <div class="side-note">اختر إجابة واحدة لكل سؤال. بعد التسليم ستظهر الإجابات الصحيحة والخاطئة والنتيجة النهائية.</div>
+ </aside>
+
+ <section>
+   <div id="result" class="result">
+     <div class="score-circle" id="scoreCircle"><strong id="scoreValue">0%</strong></div>
+     <h3 id="resultTitle"></h3>
+     <p id="resultDetails"></p>
+   </div>
+
+   <div class="quiz-head">
+     <h2>أسئلة الاختبار</h2>
+     <div class="filter">
+       <button class="active" data-filter="all">الكل</button>
+       <button data-filter="mcq">اختيار من متعدد</button>
+       <button data-filter="tf">صح أو خطأ</button>
+     </div>
+   </div>
+   <div id="quiz"></div>
+ </section>
+</main>
+
+<footer>تم التطوير من قبل <strong>Tech Blogger Team</strong></footer>
+<button class="to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="العودة للأعلى">↑</button>
+
+<script>
+const mcq = [{"q": "ما العبارة الأدق التي تشرح Serial Position Effect؟", "o": ["أسلوب لإدارة قواعد البيانات", "مبدأ يطلب زيادة عدد الخطوات", "قاعدة تختص باختيار الألوان فقط", "يتذكر المستخدم العناصر الأولى والأخيرة في القائمة أفضل من عناصر المنتصف"], "a": 3}, {"q": "أي تطبيق ينسجم أكثر مع Serial Position Effect؟", "o": ["تغيير الأنماط دون سبب", "إخفاء الإجراء الرئيسي عن المستخدم", "وضع العناصر الأهم في بداية القائمة ونهايتها", "إضافة خيارات غير ضرورية"], "a": 2}, {"q": "أي عبارة مرتبطة بـ Serial Position Effect تعد صحيحة؟", "o": ["يجب تطبيقه بإفراط في كل العناصر", "Primacy Effect للبداية وRecency Effect للنهاية", "لا يؤثر هذا المبدأ في تجربة المستخدم", "يركز حصراً على سرعة الخادم"], "a": 1}, {"q": "أي موقف يمثل فهماً خاطئاً لـ Serial Position Effect؟", "o": ["استخدام المبدأ بطريقة تزيد الغموض أو تحمل المستخدم عبئاً غير ضروري", "Primacy Effect للبداية وRecency Effect للنهاية", "يتذكر المستخدم العناصر الأولى والأخيرة في القائمة أفضل من عناصر المنتصف", "وضع العناصر الأهم في بداية القائمة ونهايتها"], "a": 0}, {"q": "ما العبارة الأدق التي تشرح Zeigarnik Effect؟", "o": ["أسلوب لإدارة قواعد البيانات", "مبدأ يطلب زيادة عدد الخطوات", "قاعدة تختص باختيار الألوان فقط", "يتذكر المستخدم المهام غير المكتملة أو المنقطعة أفضل من المكتملة"], "a": 3}, {"q": "أي تطبيق ينسجم أكثر مع Zeigarnik Effect؟", "o": ["تغيير الأنماط دون سبب", "إخفاء الإجراء الرئيسي عن المستخدم", "إظهار شريط تقدم أو علامة توضح الجزء المتبقي", "إضافة خيارات غير ضرورية"], "a": 2}, {"q": "أي عبارة مرتبطة بـ Zeigarnik Effect تعد صحيحة؟", "o": ["يجب تطبيقه بإفراط في كل العناصر", "يركز حصراً على سرعة الخادم", "لا يؤثر هذا المبدأ في تجربة المستخدم", "تشجيع المستخدم على إكمال المهمة"], "a": 3}, {"q": "أي موقف يمثل فهماً خاطئاً لـ Zeigarnik Effect؟", "o": ["إظهار شريط تقدم أو علامة توضح الجزء المتبقي", "يتذكر المستخدم المهام غير المكتملة أو المنقطعة أفضل من المكتملة", "استخدام المبدأ بطريقة تزيد الغموض أو تحمل المستخدم عبئاً غير ضروري", "تشجيع المستخدم على إكمال المهمة"], "a": 2}, {"q": "ما العبارة الأدق التي تشرح Von Restorff Effect؟", "o": ["مبدأ يطلب زيادة عدد الخطوات", "أسلوب لإدارة قواعد البيانات", "العنصر المختلف عن المجموعة يكون أكثر جذباً للانتباه وأسهل تذكراً", "قاعدة تختص باختيار الألوان فقط"], "a": 2}, {"q": "أي تطبيق ينسجم أكثر مع Von Restorff Effect؟", "o": ["تمييز الإجراء الأساسي بلون أو شكل أو حجم مختلف", "إخفاء الإجراء الرئيسي عن المستخدم", "إضافة خيارات غير ضرورية", "تغيير الأنماط دون سبب"], "a": 0}, {"q": "أي عبارة مرتبطة بـ Von Restorff Effect تعد صحيحة؟", "o": ["تجنب تمييز عدد كبير من العناصر في الوقت نفسه", "يركز حصراً على سرعة الخادم", "يجب تطبيقه بإفراط في كل العناصر", "لا يؤثر هذا المبدأ في تجربة المستخدم"], "a": 0}, {"q": "أي موقف يمثل فهماً خاطئاً لـ Von Restorff Effect؟", "o": ["تمييز الإجراء الأساسي بلون أو شكل أو حجم مختلف", "العنصر المختلف عن المجموعة يكون أكثر جذباً للانتباه وأسهل تذكراً", "تجنب تمييز عدد كبير من العناصر في الوقت نفسه", "استخدام المبدأ بطريقة تزيد الغموض أو تحمل المستخدم عبئاً غير ضروري"], "a": 3}, {"q": "ما العبارة الأدق التي تشرح Occam’s Razor؟", "o": ["مبدأ يطلب زيادة عدد الخطوات", "قاعدة تختص باختيار الألوان فقط", "عند تساوي النتائج يفضّل الحل الأبسط والأقل افتراضات", "أسلوب لإدارة قواعد البيانات"], "a": 2}, {"q": "أي تطبيق ينسجم أكثر مع Occam’s Razor؟", "o": ["تغيير الأنماط دون سبب", "إخفاء الإجراء الرئيسي عن المستخدم", "إزالة التعقيد والعناصر والخطوات غير الضرورية", "إضافة خيارات غير ضرورية"], "a": 2}, {"q": "أي عبارة مرتبطة بـ Occam’s Razor تعد صحيحة؟", "o": ["يجب تطبيقه بإفراط في كل العناصر", "لا يؤثر هذا المبدأ في تجربة المستخدم", "يركز حصراً على سرعة الخادم", "البساطة لا تعني حذف الوظائف الأساسية"], "a": 3}, {"q": "أي موقف يمثل فهماً خاطئاً لـ Occam’s Razor؟", "o": ["البساطة لا تعني حذف الوظائف الأساسية", "إزالة التعقيد والعناصر والخطوات غير الضرورية", "استخدام المبدأ بطريقة تزيد الغموض أو تحمل المستخدم عبئاً غير ضروري", "عند تساوي النتائج يفضّل الحل الأبسط والأقل افتراضات"], "a": 2}, {"q": "ما العبارة الأدق التي تشرح Peak-End Rule؟", "o": ["أسلوب لإدارة قواعد البيانات", "قاعدة تختص باختيار الألوان فقط", "يحكم المستخدم على التجربة بدرجة كبيرة من خلال ذروتها ونهايتها", "مبدأ يطلب زيادة عدد الخطوات"], "a": 2}, {"q": "أي تطبيق ينسجم أكثر مع Peak-End Rule؟", "o": ["إضافة خيارات غير ضرورية", "تحسين اللحظة الأهم وإنهاء العملية برسالة واضحة وإيجابية", "تغيير الأنماط دون سبب", "إخفاء الإجراء الرئيسي عن المستخدم"], "a": 1}, {"q": "أي عبارة مرتبطة بـ Peak-End Rule تعد صحيحة؟", "o": ["النهاية الغامضة قد تفسد الانطباع العام", "لا يؤثر هذا المبدأ في تجربة المستخدم", "يجب تطبيقه بإفراط في كل العناصر", "يركز حصراً على سرعة الخادم"], "a": 0}, {"q": "أي موقف يمثل فهماً خاطئاً لـ Peak-End Rule؟", "o": ["تحسين اللحظة الأهم وإنهاء العملية برسالة واضحة وإيجابية", "يحكم المستخدم على التجربة بدرجة كبيرة من خلال ذروتها ونهايتها", "النهاية الغامضة قد تفسد الانطباع العام", "استخدام المبدأ بطريقة تزيد الغموض أو تحمل المستخدم عبئاً غير ضروري"], "a": 3}, {"q": "ما العبارة الأدق التي تشرح Parkinson’s Law؟", "o": ["مبدأ يطلب زيادة عدد الخطوات", "أسلوب لإدارة قواعد البيانات", "قاعدة تختص باختيار الألوان فقط", "قد يتمدد العمل ليملأ الوقت المتاح لإنجازه"], "a": 3}, {"q": "أي تطبيق ينسجم أكثر مع Parkinson’s Law؟", "o": ["إخفاء الإجراء الرئيسي عن المستخدم", "تغيير الأنماط دون سبب", "إضافة خيارات غير ضرورية", "تحديد وقت متوقع وخطوات واضحة للمهمة"], "a": 3}, {"q": "أي عبارة مرتبطة بـ Parkinson’s Law تعد صحيحة؟", "o": ["يركز حصراً على سرعة الخادم", "تقليل الوقت غير المحدد يساعد على رفع الكفاءة", "لا يؤثر هذا المبدأ في تجربة المستخدم", "يجب تطبيقه بإفراط في كل العناصر"], "a": 1}, {"q": "أي موقف يمثل فهماً خاطئاً لـ Parkinson’s Law؟", "o": ["قد يتمدد العمل ليملأ الوقت المتاح لإنجازه", "تقليل الوقت غير المحدد يساعد على رفع الكفاءة", "تحديد وقت متوقع وخطوات واضحة للمهمة", "استخدام المبدأ بطريقة تزيد الغموض أو تحمل المستخدم عبئاً غير ضروري"], "a": 3}, {"q": "ما العبارة الأدق التي تشرح Postel’s Law؟", "o": ["كن متسامحاً فيما تقبله ودقيقاً فيما ترسله", "أسلوب لإدارة قواعد البيانات", "مبدأ يطلب زيادة عدد الخطوات", "قاعدة تختص باختيار الألوان فقط"], "a": 0}, {"q": "أي تطبيق ينسجم أكثر مع Postel’s Law؟", "o": ["إضافة خيارات غير ضرورية", "قبول تنسيقات إدخال معقولة ثم توحيدها داخلياً", "تغيير الأنماط دون سبب", "إخفاء الإجراء الرئيسي عن المستخدم"], "a": 1}, {"q": "أي عبارة مرتبطة بـ Postel’s Law تعد صحيحة؟", "o": ["يركز حصراً على سرعة الخادم", "يجب تطبيقه بإفراط في كل العناصر", "لا يؤثر هذا المبدأ في تجربة المستخدم", "التسامح لا يعني قبول بيانات غير صالحة"], "a": 3}, {"q": "أي موقف يمثل فهماً خاطئاً لـ Postel’s Law؟", "o": ["استخدام المبدأ بطريقة تزيد الغموض أو تحمل المستخدم عبئاً غير ضروري", "كن متسامحاً فيما تقبله ودقيقاً فيما ترسله", "قبول تنسيقات إدخال معقولة ثم توحيدها داخلياً", "التسامح لا يعني قبول بيانات غير صالحة"], "a": 0}, {"q": "ما العبارة الأدق التي تشرح Tesler’s Law؟", "o": ["مبدأ يطلب زيادة عدد الخطوات", "قاعدة تختص باختيار الألوان فقط", "لكل نظام قدر من التعقيد لا يمكن إزالته بل يمكن توزيعه", "أسلوب لإدارة قواعد البيانات"], "a": 2}, {"q": "أي تطبيق ينسجم أكثر مع Tesler’s Law؟", "o": ["إخفاء الإجراء الرئيسي عن المستخدم", "تغيير الأنماط دون سبب", "إضافة خيارات غير ضرورية", "نقل التعقيد المناسب إلى النظام عبر الأتمتة"], "a": 3}, {"q": "أي عبارة مرتبطة بـ Tesler’s Law تعد صحيحة؟", "o": ["عدم تحميل المستخدم حسابات وخطوات تقنية يمكن للنظام تنفيذها", "لا يؤثر هذا المبدأ في تجربة المستخدم", "يجب تطبيقه بإفراط في كل العناصر", "يركز حصراً على سرعة الخادم"], "a": 0}, {"q": "أي موقف يمثل فهماً خاطئاً لـ Tesler’s Law؟", "o": ["نقل التعقيد المناسب إلى النظام عبر الأتمتة", "استخدام المبدأ بطريقة تزيد الغموض أو تحمل المستخدم عبئاً غير ضروري", "عدم تحميل المستخدم حسابات وخطوات تقنية يمكن للنظام تنفيذها", "لكل نظام قدر من التعقيد لا يمكن إزالته بل يمكن توزيعه"], "a": 1}, {"q": "ما العبارة الأدق التي تشرح Pareto Principle؟", "o": ["نحو 80% من النتائج قد تأتي من 20% من الأسباب أو الوظائف", "مبدأ يطلب زيادة عدد الخطوات", "أسلوب لإدارة قواعد البيانات", "قاعدة تختص باختيار الألوان فقط"], "a": 0}, {"q": "أي تطبيق ينسجم أكثر مع Pareto Principle؟", "o": ["إعطاء الأولوية للوظائف الأكثر استخداماً وتأثيراً", "تغيير الأنماط دون سبب", "إضافة خيارات غير ضرورية", "إخفاء الإجراء الرئيسي عن المستخدم"], "a": 0}, {"q": "أي عبارة مرتبطة بـ Pareto Principle تعد صحيحة؟", "o": ["لا يؤثر هذا المبدأ في تجربة المستخدم", "جعل العناصر الأساسية سهلة الوصول", "يركز حصراً على سرعة الخادم", "يجب تطبيقه بإفراط في كل العناصر"], "a": 1}, {"q": "أي موقف يمثل فهماً خاطئاً لـ Pareto Principle؟", "o": ["إعطاء الأولوية للوظائف الأكثر استخداماً وتأثيراً", "نحو 80% من النتائج قد تأتي من 20% من الأسباب أو الوظائف", "جعل العناصر الأساسية سهلة الوصول", "استخدام المبدأ بطريقة تزيد الغموض أو تحمل المستخدم عبئاً غير ضروري"], "a": 3}, {"q": "ما العبارة الأدق التي تشرح Interaction Designer؟", "o": ["قاعدة تختص باختيار الألوان فقط", "أسلوب لإدارة قواعد البيانات", "مبدأ يطلب زيادة عدد الخطوات", "يصمم التفاعلات وسيناريوهات الاستخدام والتنقل والحركات"], "a": 3}, {"q": "أي تطبيق ينسجم أكثر مع Interaction Designer؟", "o": ["تحديد سلوك العناصر وكيف ينتقل المستخدم بين الصفحات", "تغيير الأنماط دون سبب", "إضافة خيارات غير ضرورية", "إخفاء الإجراء الرئيسي عن المستخدم"], "a": 0}, {"q": "أي عبارة مرتبطة بـ Interaction Designer تعد صحيحة؟", "o": ["يجب تطبيقه بإفراط في كل العناصر", "يركز حصراً على سرعة الخادم", "لا يؤثر هذا المبدأ في تجربة المستخدم", "يهتم بالتفاعل وليس بإدارة الخوادم"], "a": 3}, {"q": "أي موقف يمثل فهماً خاطئاً لـ Interaction Designer؟", "o": ["يصمم التفاعلات وسيناريوهات الاستخدام والتنقل والحركات", "تحديد سلوك العناصر وكيف ينتقل المستخدم بين الصفحات", "يهتم بالتفاعل وليس بإدارة الخوادم", "استخدام المبدأ بطريقة تزيد الغموض أو تحمل المستخدم عبئاً غير ضروري"], "a": 3}, {"q": "ما العبارة الأدق التي تشرح UX Strategist؟", "o": ["مبدأ يطلب زيادة عدد الخطوات", "قاعدة تختص باختيار الألوان فقط", "أسلوب لإدارة قواعد البيانات", "يربط احتياجات المستخدم بالأهداف الاستراتيجية للمشروع"], "a": 3}, {"q": "أي تطبيق ينسجم أكثر مع UX Strategist؟", "o": ["تغيير الأنماط دون سبب", "إضافة خيارات غير ضرورية", "إخفاء الإجراء الرئيسي عن المستخدم", "يعمل مع فريق التصميم وأصحاب المصلحة"], "a": 3}, {"q": "أي عبارة مرتبطة بـ UX Strategist تعد صحيحة؟", "o": ["يوجه القرارات بما ينسجم مع هدف المشروع", "لا يؤثر هذا المبدأ في تجربة المستخدم", "يجب تطبيقه بإفراط في كل العناصر", "يركز حصراً على سرعة الخادم"], "a": 0}, {"q": "أي موقف يمثل فهماً خاطئاً لـ UX Strategist؟", "o": ["يعمل مع فريق التصميم وأصحاب المصلحة", "استخدام المبدأ بطريقة تزيد الغموض أو تحمل المستخدم عبئاً غير ضروري", "يربط احتياجات المستخدم بالأهداف الاستراتيجية للمشروع", "يوجه القرارات بما ينسجم مع هدف المشروع"], "a": 1}, {"q": "ما العبارة الأدق التي تشرح UX Researcher؟", "o": ["قاعدة تختص باختيار الألوان فقط", "مبدأ يطلب زيادة عدد الخطوات", "يجمع ويحلل بيانات سلوك المستخدمين واحتياجاتهم", "أسلوب لإدارة قواعد البيانات"], "a": 2}, {"q": "أي تطبيق ينسجم أكثر مع UX Researcher؟", "o": ["تغيير الأنماط دون سبب", "يجري المقابلات والاستبيانات والاختبارات ويقدم توصيات", "إضافة خيارات غير ضرورية", "إخفاء الإجراء الرئيسي عن المستخدم"], "a": 1}, {"q": "أي عبارة مرتبطة بـ UX Researcher تعد صحيحة؟", "o": ["يركز حصراً على سرعة الخادم", "لا يؤثر هذا المبدأ في تجربة المستخدم", "تعتمد توصياته على البيانات لا على التخمين", "يجب تطبيقه بإفراط في كل العناصر"], "a": 2}, {"q": "أي موقف يمثل فهماً خاطئاً لـ UX Researcher؟", "o": ["استخدام المبدأ بطريقة تزيد الغموض أو تحمل المستخدم عبئاً غير ضروري", "يجري المقابلات والاستبيانات والاختبارات ويقدم توصيات", "تعتمد توصياته على البيانات لا على التخمين", "يجمع ويحلل بيانات سلوك المستخدمين واحتياجاتهم"], "a": 0}, {"q": "ما العبارة الأدق التي تشرح Information Architect؟", "o": ["قاعدة تختص باختيار الألوان فقط", "مبدأ يطلب زيادة عدد الخطوات", "أسلوب لإدارة قواعد البيانات", "ينظم هياكل المعلومات والمحتوى وتسمياته"], "a": 3}, {"q": "أي تطبيق ينسجم أكثر مع Information Architect؟", "o": ["يسهّل العثور على المحتوى وفهمه والتنقل داخله", "تغيير الأنماط دون سبب", "إخفاء الإجراء الرئيسي عن المستخدم", "إضافة خيارات غير ضرورية"], "a": 0}, {"q": "أي عبارة مرتبطة بـ Information Architect تعد صحيحة؟", "o": ["لا يقتصر دوره على الشكل البصري", "يركز حصراً على سرعة الخادم", "لا يؤثر هذا المبدأ في تجربة المستخدم", "يجب تطبيقه بإفراط في كل العناصر"], "a": 0}, {"q": "أي موقف يمثل فهماً خاطئاً لـ Information Architect؟", "o": ["استخدام المبدأ بطريقة تزيد الغموض أو تحمل المستخدم عبئاً غير ضروري", "يسهّل العثور على المحتوى وفهمه والتنقل داخله", "لا يقتصر دوره على الشكل البصري", "ينظم هياكل المعلومات والمحتوى وتسمياته"], "a": 0}, {"q": "ما العبارة الأدق التي تشرح Cultural & Inclusive Design؟", "o": ["أسلوب لإدارة قواعد البيانات", "يراعي اختلاف اللغات والرموز والثقافات والخلفيات والاحتياجات الخاصة", "مبدأ يطلب زيادة عدد الخطوات", "قاعدة تختص باختيار الألوان فقط"], "a": 1}, {"q": "أي تطبيق ينسجم أكثر مع Cultural & Inclusive Design؟", "o": ["إخفاء الإجراء الرئيسي عن المستخدم", "دعم اتجاهات الكتابة واختبار الرموز وتوفير وسائل الوصول", "تغيير الأنماط دون سبب", "إضافة خيارات غير ضرورية"], "a": 1}, {"q": "أي عبارة مرتبطة بـ Cultural & Inclusive Design تعد صحيحة؟", "o": ["يجب تطبيقه بإفراط في كل العناصر", "لا يؤثر هذا المبدأ في تجربة المستخدم", "لا يجوز افتراض أن جميع الثقافات والقيم متطابقة", "يركز حصراً على سرعة الخادم"], "a": 2}, {"q": "أي موقف يمثل فهماً خاطئاً لـ Cultural & Inclusive Design؟", "o": ["دعم اتجاهات الكتابة واختبار الرموز وتوفير وسائل الوصول", "يراعي اختلاف اللغات والرموز والثقافات والخلفيات والاحتياجات الخاصة", "لا يجوز افتراض أن جميع الثقافات والقيم متطابقة", "استخدام المبدأ بطريقة تزيد الغموض أو تحمل المستخدم عبئاً غير ضروري"], "a": 3}, {"q": "ما العبارة الأدق التي تشرح UI/UX Ethics؟", "o": ["مبدأ يطلب زيادة عدد الخطوات", "قاعدة تختص باختيار الألوان فقط", "أسلوب لإدارة قواعد البيانات", "تشمل الشفافية والخصوصية وتجنب التمييز والجودة واحترام الملكية الفكرية"], "a": 3}, {"q": "أي تطبيق ينسجم أكثر مع UI/UX Ethics؟", "o": ["توضيح الشروط واحترام المستخدم وتجنب الأنماط المظلمة", "إخفاء الإجراء الرئيسي عن المستخدم", "تغيير الأنماط دون سبب", "إضافة خيارات غير ضرورية"], "a": 0}, {"q": "أي عبارة مرتبطة بـ UI/UX Ethics تعد صحيحة؟", "o": ["يركز حصراً على سرعة الخادم", "التلاعب بالمستخدم ليس ممارسة أخلاقية", "يجب تطبيقه بإفراط في كل العناصر", "لا يؤثر هذا المبدأ في تجربة المستخدم"], "a": 1}, {"q": "أي موقف يمثل فهماً خاطئاً لـ UI/UX Ethics؟", "o": ["تشمل الشفافية والخصوصية وتجنب التمييز والجودة واحترام الملكية الفكرية", "التلاعب بالمستخدم ليس ممارسة أخلاقية", "استخدام المبدأ بطريقة تزيد الغموض أو تحمل المستخدم عبئاً غير ضروري", "توضيح الشروط واحترام المستخدم وتجنب الأنماط المظلمة"], "a": 2}];
+const tf = [{"q": "يتذكر المستخدم عادة العناصر الأولى والأخيرة أفضل من عناصر منتصف القائمة.", "a": true}, {"q": "Primacy Effect يفسر تذكر نهاية القائمة بسبب الذاكرة قصيرة المدى.", "a": false}, {"q": "Recency Effect يرتبط ببقاء العناصر الأخيرة حاضرة في الذاكرة قصيرة المدى.", "a": true}, {"q": "تأثير Zeigarnik يجعل المهام المكتملة أكثر تذكراً من غير المكتملة.", "a": false}, {"q": "إظهار الجزء المتبقي من المهمة قد يشجع المستخدم على إكمالها.", "a": true}, {"q": "Von Restorff Effect يعني أن العنصر المختلف قد يكون أكثر لفتاً للانتباه.", "a": true}, {"q": "تمييز كل عناصر الواجهة بالطريقة نفسها يحقق تأثير العزلة بقوة.", "a": false}, {"q": "Occam’s Razor يفضل الحل الأبسط عندما تحقق الحلول النتائج نفسها.", "a": true}, {"q": "البساطة وفق Occam’s Razor تعني حذف الوظائف الضرورية.", "a": false}, {"q": "Peak-End Rule تعطي أهمية خاصة لذروة التجربة ونهايتها.", "a": true}, {"q": "النهاية السيئة لا تؤثر في تذكر المستخدم للتجربة.", "a": false}, {"q": "Parkinson’s Law يشير إلى احتمال تمدد العمل ليملأ الوقت المتاح.", "a": true}, {"q": "تحديد وقت متوقع للمهمة قد يحسن الكفاءة.", "a": true}, {"q": "Postel’s Law يطلب رفض أي تنسيق إدخال يختلف بشكل بسيط.", "a": false}, {"q": "يمكن قبول رقم هاتف بمسافات ثم توحيد تنسيقه داخلياً.", "a": true}, {"q": "Tesler’s Law يفترض إمكان حذف كل التعقيد من أي نظام.", "a": false}, {"q": "الأتمتة قد تنقل جزءاً من التعقيد من المستخدم إلى النظام.", "a": true}, {"q": "مبدأ Pareto يعرف غالباً بقاعدة 80/20.", "a": true}, {"q": "وفق Pareto ينبغي إعطاء الوظائف النادرة الأولوية دائماً.", "a": false}, {"q": "Interaction Designer يهتم بسلوك العناصر والتنقل والتفاعلات.", "a": true}, {"q": "UX Strategist يربط احتياجات المستخدم بأهداف المشروع.", "a": true}, {"q": "UX Researcher يبني توصياته على بيانات المستخدمين واختباراتهم.", "a": true}, {"q": "Information Architect مسؤول عن إدارة الخوادم فقط.", "a": false}, {"q": "التصميم متعدد اللغات يتطلب مراعاة اتجاه النص والخطوط وليس الترجمة فقط.", "a": true}, {"q": "قد تختلف دلالة الأيقونة نفسها بين ثقافة وأخرى.", "a": true}, {"q": "التصميم الشامل يتجاهل احتياجات ذوي الإعاقة لتبسيط الواجهة.", "a": false}, {"q": "دعم قارئ الشاشة والتنقل بلوحة المفاتيح من ممارسات الوصول.", "a": true}, {"q": "يمكن افتراض أن قيم جميع المستخدمين وعاداتهم متطابقة.", "a": false}, {"q": "الشفافية والخصوصية وعدم التمييز من أخلاقيات UI/UX.", "a": true}, {"q": "الأنماط المظلمة التي تضغط على المستخدم تعد ممارسة أخلاقية.", "a": false}];
+const quiz = document.getElementById('quiz');
+
+function render() {
+  quiz.innerHTML = '';
+  mcq.forEach((item,i) => {
+    const el = document.createElement('article');
+    el.className='question'; el.dataset.type='mcq';
+    el.innerHTML = `<div class="qtop"><span class="num">${i+1}</span><div class="qtext">${item.q}</div><span class="type">اختيار من متعدد</span></div>
+      <div class="options">${item.o.map((o,j)=>`<label class="option"><input type="radio" name="mcq${i}" value="${j}"><span>${o}</span></label>`).join('')}</div>
+      <div class="explanation" id="exp-mcq-${i}"></div>`;
+    quiz.appendChild(el);
+  });
+  tf.forEach((item,i) => {
+    const n=mcq.length+i+1;
+    const el=document.createElement('article');
+    el.className='question'; el.dataset.type='tf';
+    el.innerHTML=`<div class="qtop"><span class="num">${n}</span><div class="qtext">${item.q}</div><span class="type">صح أو خطأ</span></div>
+      <div class="options">
+      <label class="option"><input type="radio" name="tf${i}" value="true"><span>صح</span></label>
+      <label class="option"><input type="radio" name="tf${i}" value="false"><span>خطأ</span></label>
+      </div><div class="explanation" id="exp-tf-${i}"></div>`;
+    quiz.appendChild(el);
+  });
+  document.querySelectorAll('input').forEach(x=>x.addEventListener('change',updateProgress));
+}
+function updateProgress(){
+ const answered=document.querySelectorAll('input:checked').length;
+ const pct=Math.round(answered/(mcq.length+tf.length)*100);
+ document.getElementById('progressBar').style.width=pct+'%';
+ document.getElementById('progressText').textContent=pct+'%';
+}
+function submitQuiz(){
+ let score=0, answered=0;
+ mcq.forEach((item,i)=>{
+   const chosen=document.querySelector(`input[name="mcq${i}"]:checked`);
+   const labels=[...document.querySelectorAll(`input[name="mcq${i}"]`)].map(x=>x.closest('.option'));
+   labels.forEach((l,j)=>{l.classList.remove('correct','wrong'); if(j===item.a) l.classList.add('correct')});
+   const exp=document.getElementById(`exp-mcq-${i}`);
+   if(chosen){answered++; if(+chosen.value===item.a){score++;exp.className='explanation show good';exp.textContent='إجابة صحيحة';}else{chosen.closest('.option').classList.add('wrong');exp.className='explanation show bad';exp.textContent='الإجابة الصحيحة: '+item.o[item.a];}}
+   else{exp.className='explanation show bad';exp.textContent='لم تتم الإجابة — الإجابة الصحيحة: '+item.o[item.a];}
+ });
+ tf.forEach((item,i)=>{
+   const chosen=document.querySelector(`input[name="tf${i}"]:checked`);
+   const labels=[...document.querySelectorAll(`input[name="tf${i}"]`)].map(x=>x.closest('.option'));
+   labels.forEach((l,j)=>{l.classList.remove('correct','wrong'); const val=j===0; if(val===item.a)l.classList.add('correct')});
+   const exp=document.getElementById(`exp-tf-${i}`);
+   if(chosen){answered++; const val=chosen.value==='true'; if(val===item.a){score++;exp.className='explanation show good';exp.textContent='إجابة صحيحة';}else{chosen.closest('.option').classList.add('wrong');exp.className='explanation show bad';exp.textContent='الإجابة الصحيحة: '+(item.a?'صح':'خطأ');}}
+   else{exp.className='explanation show bad';exp.textContent='لم تتم الإجابة — الإجابة الصحيحة: '+(item.a?'صح':'خطأ');}
+ });
+ const total=mcq.length+tf.length,pct=Math.round(score/total*100);
+ const result=document.getElementById('result');result.classList.add('show');
+ document.getElementById('scoreValue').textContent=pct+'%';
+ document.getElementById('scoreCircle').style.setProperty('--pct',pct+'%');
+ document.getElementById('resultTitle').textContent=pct>=85?'ممتاز جداً!':pct>=70?'نتيجة جيدة':pct>=50?'تحتاج إلى مراجعة إضافية':'راجع الفصل بعناية';
+ document.getElementById('resultDetails').textContent=`أجبت عن ${answered} من ${total}، وحصلت على ${score} إجابة صحيحة.`;
+ window.scrollTo({top:document.querySelector('.shell').offsetTop-85,behavior:'smooth'});
+}
+function resetQuiz(){
+ document.querySelectorAll('input').forEach(x=>{x.checked=false;x.disabled=false});
+ document.querySelectorAll('.option').forEach(x=>x.classList.remove('correct','wrong'));
+ document.querySelectorAll('.explanation').forEach(x=>{x.className='explanation';x.textContent=''});
+ document.getElementById('result').classList.remove('show');updateProgress();window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('.filter button').forEach(btn=>btn.addEventListener('click',()=>{
+ document.querySelectorAll('.filter button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
+ const f=btn.dataset.filter;document.querySelectorAll('.question').forEach(q=>q.style.display=(f==='all'||q.dataset.type===f)?'block':'none');
+}));
+render();
+</script>
+</body>
+</html>
